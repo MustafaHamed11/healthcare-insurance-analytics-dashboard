@@ -115,3 +115,8 @@ Open `powerbi/HealthcareInsuranceAnalytics.pbip` in Power BI Desktop (enable the
 
 **Mostafa Mohamed Mostafa Hamed** — Data Analyst (4+ years) · Power BI / DAX · SQL · Python · Alteryx · Excel
 GitHub: [@MustafaHamed11](https://github.com/MustafaHamed11)
+
+## Contributors
+
+Built by **Mostafa Mohamed Mostafa Hamed** ([@MustafaHamed11](https://github.com/MustafaHamed11)) with **WOLF**, his Muse AI pair-programming assistant. See [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
