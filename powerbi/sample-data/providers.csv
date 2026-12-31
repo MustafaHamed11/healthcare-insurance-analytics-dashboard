@@ -1,0 +1,25 @@
+provider_id,provider_name,provider_type,region,city,network_status
+PRV001,Sample Hospital 01,Hospital,Jeddah,Jeddah,In Network
+PRV002,Sample Hospital 02,Hospital,Dammam,Dammam,In Network
+PRV003,Sample Medical Center 03,Clinic,Makkah,Makkah,In Network
+PRV004,Sample Hospital 04,Hospital,Madinah,Madinah,In Network
+PRV005,Sample Hospital 05,Hospital,Al Zulfi,Al Zulfi,In Network
+PRV006,Sample Medical Center 06,Clinic,Riyadh,Riyadh,In Network
+PRV007,Sample Hospital 07,Hospital,Jeddah,Jeddah,In Network
+PRV008,Sample Hospital 08,Hospital,Dammam,Dammam,In Network
+PRV009,Sample Medical Center 09,Clinic,Makkah,Makkah,In Network
+PRV010,Sample Hospital 10,Hospital,Madinah,Madinah,In Network
+PRV011,Sample Hospital 11,Hospital,Al Zulfi,Al Zulfi,In Network
+PRV012,Sample Medical Center 12,Clinic,Riyadh,Riyadh,In Network
+PRV013,Sample Hospital 13,Hospital,Jeddah,Jeddah,In Network
+PRV014,Sample Hospital 14,Hospital,Dammam,Dammam,In Network
+PRV015,Sample Medical Center 15,Clinic,Makkah,Makkah,In Network
+PRV016,Sample Hospital 16,Hospital,Madinah,Madinah,In Network
+PRV017,Sample Hospital 17,Hospital,Al Zulfi,Al Zulfi,In Network
+PRV018,Sample Medical Center 18,Clinic,Riyadh,Riyadh,In Network
+PRV019,Sample Hospital 19,Hospital,Jeddah,Jeddah,In Network
+PRV020,Sample Hospital 20,Hospital,Dammam,Dammam,In Network
+PRV021,Sample Medical Center 21,Clinic,Makkah,Makkah,In Network
+PRV022,Sample Hospital 22,Hospital,Madinah,Madinah,In Network
+PRV023,Sample Hospital 23,Hospital,Al Zulfi,Al Zulfi,In Network
+PRV024,Sample Medical Center 24,Clinic,Riyadh,Riyadh,In Network

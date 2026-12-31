@@ -1,0 +1,12 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+
+ref table dim_date
+ref table dim_member
+ref table dim_policy
+ref table dim_provider
+ref table dim_diagnosis
+ref table fact_claims
+ref table fact_premiums

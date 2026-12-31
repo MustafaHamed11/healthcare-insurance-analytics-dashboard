@@ -1,0 +1,174 @@
+table fact_claims
+
+	measure 'Total Premium' = SUM(fact_premiums[premium_amount])
+		formatString: #,##0
+
+	measure 'Total Collected Premium' = SUM(fact_premiums[collected_amount])
+		formatString: #,##0
+
+	measure 'Premium Collection Rate %' = DIVIDE([Total Collected Premium],[Total Premium])
+		formatString: 0.0%
+
+	measure 'Total Claims Paid' = SUM(fact_claims[paid_amount])
+		formatString: #,##0
+
+	measure 'Total Claimed Amount' = SUM(fact_claims[claimed_amount])
+		formatString: #,##0
+
+	measure 'Medical Loss Ratio %' = DIVIDE([Total Claims Paid],[Total Premium])
+		formatString: 0.0%
+
+	measure 'Gross Profit' = [Total Premium] - [Total Claims Paid]
+		formatString: #,##0
+
+	measure 'Total Claims' = COUNTROWS(fact_claims)
+		formatString: #,##0
+
+	measure 'Approved Claims' = CALCULATE([Total Claims],fact_claims[status]="Approved")
+		formatString: #,##0
+
+	measure 'Denied Claims' = CALCULATE([Total Claims],fact_claims[status]="Denied")
+		formatString: #,##0
+
+	measure 'Pending Claims' = CALCULATE([Total Claims],fact_claims[status]="Pending")
+		formatString: #,##0
+
+	measure 'Approval Rate %' = DIVIDE([Approved Claims],[Total Claims])
+		formatString: 0.0%
+
+	measure 'Denial Rate %' = DIVIDE([Denied Claims],[Total Claims])
+		formatString: 0.0%
+
+	measure 'Average Claim Amount' = AVERAGE(fact_claims[claimed_amount])
+		formatString: #,##0
+
+	measure 'Average Paid per Claim' = DIVIDE([Total Claims Paid],[Total Claims])
+		formatString: #,##0
+
+	measure 'Avg Settlement Days' = AVERAGE(fact_claims[settlement_days])
+		formatString: 0.0
+
+	measure 'Settled Within SLA %' = DIVIDE(CALCULATE([Total Claims],fact_claims[settlement_days]<=7),CALCULATE([Total Claims],NOT(ISBLANK(fact_claims[settlement_days]))))
+		formatString: 0.0%
+
+	measure 'Total Members' = DISTINCTCOUNT(dim_member[member_id])
+		formatString: #,##0
+
+	measure 'Member Months' = SUMX(VALUES(fact_premiums[premium_month]),DISTINCTCOUNT(fact_premiums[member_id]))
+		formatString: #,##0
+
+	measure 'PMPM' = DIVIDE([Total Claims Paid],[Member Months])
+		formatString: #,##0
+
+	measure 'Average Premium per Member' = DIVIDE([Total Premium],[Total Members])
+		formatString: #,##0
+
+	measure 'Utilization Rate %' = DIVIDE(DISTINCTCOUNT(fact_claims[member_id]),[Total Members])
+		formatString: 0.0%
+
+	measure 'Claims per 1000 Members' = DIVIDE([Total Claims]*1000,[Total Members])
+		formatString: #,##0
+
+	measure 'Retention Rate %' = AVERAGE(dim_policy[renewed_flag])
+		formatString: 0.0%
+
+	measure 'Churn Rate %' = 1-[Retention Rate %]
+		formatString: 0.0%
+
+	measure 'Flagged Claims' = SUM(fact_claims[fraud_flag])
+		formatString: #,##0
+
+	measure 'Avg Length of Stay' = AVERAGE(fact_claims[length_of_stay_days])
+		formatString: 0.0
+
+	measure 'Provider Paid Rank' = RANKX(ALL(dim_provider[provider_name]),[Total Claims Paid],,DESC,Dense)
+		formatString: #,##0
+
+	measure 'Provider Denial Rate %' = [Denial Rate %]
+		formatString: 0.0%
+
+	column claim_id
+		dataType: string
+		sourceColumn: claim_id
+
+	column date_key
+		dataType: int64
+		sourceColumn: date_key
+
+	column member_id
+		dataType: string
+		sourceColumn: member_id
+
+	column policy_id
+		dataType: string
+		sourceColumn: policy_id
+
+	column provider_id
+		dataType: string
+		sourceColumn: provider_id
+
+	column diagnosis_code
+		dataType: string
+		sourceColumn: diagnosis_code
+
+	column claim_type
+		dataType: string
+		sourceColumn: claim_type
+
+	column status
+		dataType: string
+		sourceColumn: status
+
+	column claimed_amount
+		dataType: double
+		sourceColumn: claimed_amount
+
+	column approved_amount
+		dataType: double
+		sourceColumn: approved_amount
+
+	column paid_amount
+		dataType: double
+		sourceColumn: paid_amount
+
+	column submission_date
+		dataType: dateTime
+		sourceColumn: submission_date
+
+	column settlement_date
+		dataType: dateTime
+		sourceColumn: settlement_date
+
+	column settlement_days
+		dataType: int64
+		sourceColumn: settlement_days
+
+	column denial_reason
+		dataType: string
+		sourceColumn: denial_reason
+
+	column length_of_stay_days
+		dataType: int64
+		sourceColumn: length_of_stay_days
+
+	column emergency_flag
+		dataType: int64
+		sourceColumn: emergency_flag
+
+	column fraud_flag
+		dataType: int64
+		sourceColumn: fraud_flag
+
+	partition fact_claims = m
+		mode: import
+		source =
+			let
+							Source = Csv.Document(File.Contents(pDataFolder & "\claims.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.None]),
+							Promoted = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+							Typed = Table.TransformColumnTypes(Promoted,{{"claim_id", type text}, {"member_id", type text}, {"policy_id", type text}, {"provider_id", type text}, {"diagnosis_code", type text}, {"claim_type", type text}, {"status", type text}, {"claimed_amount", type number}, {"approved_amount", type number}, {"paid_amount", type number}, {"submission_date", type date}, {"settlement_date", type date}, {"denial_reason", type text}, {"length_of_stay_days", Int64.Type}, {"emergency_flag", Int64.Type}, {"fraud_flag", Int64.Type}})
+							WithKeys = Table.AddColumn(Typed, "date_key", each Date.Year([submission_date])*10000+Date.Month([submission_date])*100+Date.Day([submission_date]), Int64.Type),
+							WithDays = Table.AddColumn(WithKeys, "settlement_days", each if [settlement_date]=null then null else Duration.Days([settlement_date]-[submission_date]), Int64.Type)
+						in
+							WithDays
+
+	annotation PBI_ResultType = Table

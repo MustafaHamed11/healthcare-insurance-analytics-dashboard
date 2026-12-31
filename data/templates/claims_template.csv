@@ -1,0 +1,3 @@
+claim_id,member_id,policy_id,provider_id,provider_name,diagnosis_code,diagnosis_name,claim_type,status,claimed_amount,approved_amount,paid_amount,submission_date,settlement_date,denial_reason,length_of_stay_days,emergency_flag,fraud_flag,region,plan_type,age,gender
+CLM000001,MBR00516,POL00516,PRV010,Sample Hospital 10,I25,Heart Disease,Outpatient,Approved,278.98,230.17,213.31,2025-01-03,2025-01-08,,0,0,0,Madinah,Basic,41,Male
+CLM000002,MBR00260,POL00260,PRV013,Sample Hospital 13,H52,Refractive Error,Pharmacy,Approved,1072.75,1028.43,1009.11,2025-12-20,2025-12-23,,0,0,0,Al Zulfi,Standard,54,Male

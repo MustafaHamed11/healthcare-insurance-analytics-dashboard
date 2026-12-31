@@ -1,0 +1,48 @@
+table fact_premiums
+
+	column premium_id
+		dataType: string
+		sourceColumn: premium_id
+
+	column date_key
+		dataType: int64
+		sourceColumn: date_key
+
+	column member_id
+		dataType: string
+		sourceColumn: member_id
+
+	column policy_id
+		dataType: string
+		sourceColumn: policy_id
+
+	column premium_month
+		dataType: dateTime
+		sourceColumn: premium_month
+
+	column premium_amount
+		dataType: double
+		sourceColumn: premium_amount
+
+	column collected_amount
+		dataType: double
+		sourceColumn: collected_amount
+
+	column payment_status
+		dataType: string
+		sourceColumn: payment_status
+
+	partition fact_premiums = m
+		mode: import
+		source =
+			let
+							Source = Csv.Document(File.Contents(pDataFolder & "\policies_premiums.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.None]),
+							Promoted = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+							Typed = Table.TransformColumnTypes(Promoted,{{"policy_id", type text},{"member_id", type text},{"plan_type", type text},{"policy_start_date", type date},{"policy_end_date", type date},{"policy_status", type text},{"renewed_flag", Int64.Type},{"premium_month", type date},{"premium_amount", type number},{"collected_amount", type number},{"payment_status", type text}})
+							WithId = Table.AddColumn(Typed,"premium_id",each [policy_id]&"-"&Date.ToText([premium_month],"yyyy-MM"),type text),
+							WithKey = Table.AddColumn(WithId,"date_key",each Date.Year([premium_month])*10000+Date.Month([premium_month])*100+Date.Day([premium_month]),Int64.Type),
+							Selected = Table.SelectColumns(WithKey,{"premium_id","date_key","member_id","policy_id","premium_month","premium_amount","collected_amount","payment_status"})
+						in
+							Selected
+
+	annotation PBI_ResultType = Table

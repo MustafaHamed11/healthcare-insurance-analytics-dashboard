@@ -1,0 +1,3 @@
+provider_id,provider_name,provider_type,region,city,network_status
+PRV001,Sample Hospital 01,Hospital,Jeddah,Jeddah,In Network
+PRV002,Sample Hospital 02,Hospital,Dammam,Dammam,In Network

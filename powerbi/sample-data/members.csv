@@ -1,0 +1,601 @@
+member_id,gender,age,age_group,region,city,plan_type,diabetes_flag,hypertension_flag,asthma_flag,heart_disease_flag,enrollment_date,member_status
+MBR00001,Female,82,65+,Al Zulfi,Al Zulfi,Basic,0,1,0,0,2025-01-01,Active
+MBR00002,Male,38,35-49,Jeddah,Jeddah,VIP,0,0,0,0,2025-01-01,Active
+MBR00003,Male,18,18-34,Riyadh,Riyadh,Standard,0,1,0,0,2025-01-01,Active
+MBR00004,Male,40,35-49,Jeddah,Jeddah,Basic,1,0,1,0,2025-01-01,Active
+MBR00005,Female,53,50-64,Riyadh,Riyadh,Basic,0,0,0,1,2025-01-01,Active
+MBR00006,Male,63,50-64,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00007,Female,9,0-17,Dammam,Dammam,Premium,0,0,0,0,2025-01-01,Active
+MBR00008,Male,75,65+,Makkah,Makkah,Standard,1,0,0,0,2025-01-01,Active
+MBR00009,Female,9,0-17,Dammam,Dammam,VIP,0,0,0,0,2025-01-01,Active
+MBR00010,Female,49,35-49,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00011,Male,67,65+,Madinah,Madinah,Standard,0,1,0,0,2025-01-01,Active
+MBR00012,Female,3,0-17,Madinah,Madinah,Premium,0,0,0,0,2025-01-01,Active
+MBR00013,Male,45,35-49,Riyadh,Riyadh,Basic,0,0,0,1,2025-01-01,Active
+MBR00014,Female,63,50-64,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00015,Female,32,18-34,Madinah,Madinah,Basic,0,0,0,0,2025-01-01,Active
+MBR00016,Female,62,50-64,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00017,Female,76,65+,Jeddah,Jeddah,Standard,1,0,0,0,2025-01-01,Active
+MBR00018,Male,53,50-64,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00019,Female,64,50-64,Dammam,Dammam,VIP,0,0,0,0,2025-01-01,Active
+MBR00020,Male,20,18-34,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00021,Female,48,35-49,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00022,Male,64,50-64,Dammam,Dammam,Premium,0,0,0,0,2025-01-01,Active
+MBR00023,Male,47,35-49,Makkah,Makkah,Basic,0,1,0,0,2025-01-01,Active
+MBR00024,Female,28,18-34,Jeddah,Jeddah,Standard,1,0,0,0,2025-01-01,Active
+MBR00025,Male,54,50-64,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00026,Male,59,50-64,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00027,Female,78,65+,Al Zulfi,Al Zulfi,VIP,1,0,0,0,2025-01-01,Active
+MBR00028,Male,27,18-34,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00029,Female,25,18-34,Dammam,Dammam,VIP,0,0,0,0,2025-01-01,Active
+MBR00030,Male,6,0-17,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00031,Male,49,35-49,Dammam,Dammam,Standard,0,0,0,0,2025-01-01,Active
+MBR00032,Male,40,35-49,Makkah,Makkah,VIP,0,0,0,0,2025-01-01,Active
+MBR00033,Male,37,35-49,Makkah,Makkah,VIP,0,0,0,0,2025-01-01,Active
+MBR00034,Female,3,0-17,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00035,Female,64,50-64,Madinah,Madinah,Standard,0,0,1,0,2025-01-01,Active
+MBR00036,Female,10,0-17,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00037,Male,48,35-49,Madinah,Madinah,Standard,0,1,0,0,2025-01-01,Active
+MBR00038,Female,20,18-34,Madinah,Madinah,Basic,0,0,0,1,2025-01-01,Active
+MBR00039,Female,79,65+,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00040,Male,72,65+,Jeddah,Jeddah,VIP,0,0,1,1,2025-01-01,Active
+MBR00041,Male,49,35-49,Al Zulfi,Al Zulfi,Basic,1,0,0,1,2025-01-01,Active
+MBR00042,Female,36,35-49,Madinah,Madinah,Basic,0,0,0,0,2025-01-01,Active
+MBR00043,Male,74,65+,Al Zulfi,Al Zulfi,Basic,0,1,0,0,2025-01-01,Active
+MBR00044,Female,24,18-34,Makkah,Makkah,VIP,0,1,0,0,2025-01-01,Active
+MBR00045,Male,73,65+,Madinah,Madinah,Basic,0,1,0,0,2025-01-01,Active
+MBR00046,Male,70,65+,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00047,Male,77,65+,Dammam,Dammam,Premium,0,1,0,0,2025-01-01,Active
+MBR00048,Male,78,65+,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00049,Male,26,18-34,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00050,Female,3,0-17,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00051,Male,36,35-49,Madinah,Madinah,Premium,0,0,1,0,2025-01-01,Active
+MBR00052,Female,32,18-34,Riyadh,Riyadh,Premium,0,0,0,0,2025-01-01,Active
+MBR00053,Male,81,65+,Madinah,Madinah,Standard,0,1,1,0,2025-01-01,Active
+MBR00054,Female,53,50-64,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00055,Male,45,35-49,Makkah,Makkah,VIP,0,0,0,0,2025-01-01,Active
+MBR00056,Male,9,0-17,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00057,Female,25,18-34,Madinah,Madinah,Premium,0,0,0,0,2025-01-01,Active
+MBR00058,Male,79,65+,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00059,Male,75,65+,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00060,Male,30,18-34,Riyadh,Riyadh,Standard,1,0,0,0,2025-01-01,Active
+MBR00061,Male,18,18-34,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00062,Male,54,50-64,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00063,Female,55,50-64,Riyadh,Riyadh,Basic,0,0,1,0,2025-01-01,Active
+MBR00064,Female,37,35-49,Dammam,Dammam,Premium,1,0,0,0,2025-01-01,Active
+MBR00065,Female,75,65+,Jeddah,Jeddah,Basic,1,0,0,0,2025-01-01,Active
+MBR00066,Male,4,0-17,Makkah,Makkah,VIP,1,1,0,0,2025-01-01,Active
+MBR00067,Female,71,65+,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00068,Female,31,18-34,Al Zulfi,Al Zulfi,Standard,0,1,0,0,2025-01-01,Active
+MBR00069,Female,63,50-64,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00070,Female,64,50-64,Dammam,Dammam,Premium,1,0,0,0,2025-01-01,Active
+MBR00071,Female,55,50-64,Al Zulfi,Al Zulfi,Basic,0,1,0,0,2025-01-01,Active
+MBR00072,Male,65,65+,Madinah,Madinah,Standard,1,0,0,0,2025-01-01,Active
+MBR00073,Male,63,50-64,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00074,Male,73,65+,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00075,Female,40,35-49,Al Zulfi,Al Zulfi,Premium,0,0,0,0,2025-01-01,Active
+MBR00076,Male,74,65+,Dammam,Dammam,Premium,0,0,0,0,2025-01-01,Active
+MBR00077,Female,44,35-49,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00078,Female,67,65+,Dammam,Dammam,Standard,0,0,0,0,2025-01-01,Active
+MBR00079,Male,14,0-17,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00080,Female,18,18-34,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00081,Female,74,65+,Jeddah,Jeddah,Premium,0,0,0,0,2025-01-01,Active
+MBR00082,Male,80,65+,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00083,Male,59,50-64,Madinah,Madinah,Standard,0,1,0,0,2025-01-01,Active
+MBR00084,Female,23,18-34,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00085,Male,41,35-49,Riyadh,Riyadh,VIP,0,0,0,0,2025-01-01,Active
+MBR00086,Male,24,18-34,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00087,Male,1,0-17,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00088,Male,4,0-17,Madinah,Madinah,Standard,1,0,0,0,2025-01-01,Active
+MBR00089,Female,13,0-17,Madinah,Madinah,Basic,0,0,0,0,2025-01-01,Active
+MBR00090,Female,81,65+,Madinah,Madinah,Basic,0,0,1,0,2025-01-01,Active
+MBR00091,Female,6,0-17,Al Zulfi,Al Zulfi,Basic,1,0,0,0,2025-01-01,Active
+MBR00092,Male,17,0-17,Jeddah,Jeddah,Standard,0,1,0,1,2025-01-01,Active
+MBR00093,Male,5,0-17,Madinah,Madinah,Premium,1,0,0,0,2025-01-01,Active
+MBR00094,Female,34,18-34,Makkah,Makkah,Premium,0,0,0,0,2025-01-01,Active
+MBR00095,Male,37,35-49,Madinah,Madinah,Premium,0,0,0,0,2025-01-01,Active
+MBR00096,Female,38,35-49,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00097,Male,34,18-34,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00098,Female,24,18-34,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00099,Female,47,35-49,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00100,Female,17,0-17,Al Zulfi,Al Zulfi,Premium,0,0,0,0,2025-01-01,Active
+MBR00101,Male,40,35-49,Makkah,Makkah,VIP,0,0,0,0,2025-01-01,Active
+MBR00102,Female,38,35-49,Makkah,Makkah,Basic,0,0,0,1,2025-01-01,Active
+MBR00103,Female,67,65+,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00104,Female,72,65+,Dammam,Dammam,Premium,0,1,0,0,2025-01-01,Active
+MBR00105,Male,42,35-49,Madinah,Madinah,Basic,1,0,0,1,2025-01-01,Active
+MBR00106,Female,73,65+,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00107,Male,36,35-49,Madinah,Madinah,VIP,1,0,0,0,2025-01-01,Active
+MBR00108,Male,42,35-49,Jeddah,Jeddah,Standard,1,0,0,0,2025-01-01,Active
+MBR00109,Male,57,50-64,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00110,Female,47,35-49,Riyadh,Riyadh,Premium,0,0,0,0,2025-01-01,Active
+MBR00111,Male,81,65+,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00112,Male,79,65+,Madinah,Madinah,Basic,0,0,1,0,2025-01-01,Active
+MBR00113,Female,5,0-17,Makkah,Makkah,Standard,0,1,0,0,2025-01-01,Active
+MBR00114,Female,16,0-17,Al Zulfi,Al Zulfi,Basic,0,1,0,0,2025-01-01,Active
+MBR00115,Male,81,65+,Jeddah,Jeddah,Standard,0,1,0,0,2025-01-01,Active
+MBR00116,Female,78,65+,Al Zulfi,Al Zulfi,VIP,0,0,0,0,2025-01-01,Active
+MBR00117,Female,44,35-49,Makkah,Makkah,VIP,0,0,0,0,2025-01-01,Active
+MBR00118,Male,39,35-49,Dammam,Dammam,Basic,0,0,0,1,2025-01-01,Active
+MBR00119,Male,20,18-34,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00120,Male,60,50-64,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00121,Female,74,65+,Riyadh,Riyadh,Premium,0,1,0,0,2025-01-01,Active
+MBR00122,Female,7,0-17,Madinah,Madinah,Basic,1,0,1,0,2025-01-01,Active
+MBR00123,Female,64,50-64,Jeddah,Jeddah,Premium,0,0,0,0,2025-01-01,Active
+MBR00124,Female,73,65+,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00125,Male,34,18-34,Riyadh,Riyadh,Premium,0,0,0,0,2025-01-01,Active
+MBR00126,Male,2,0-17,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00127,Female,9,0-17,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00128,Male,12,0-17,Dammam,Dammam,Standard,0,0,0,0,2025-01-01,Active
+MBR00129,Female,19,18-34,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00130,Male,81,65+,Jeddah,Jeddah,Standard,0,1,1,0,2025-01-01,Active
+MBR00131,Male,64,50-64,Al Zulfi,Al Zulfi,Basic,1,0,0,0,2025-01-01,Active
+MBR00132,Female,5,0-17,Riyadh,Riyadh,Standard,1,0,0,0,2025-01-01,Active
+MBR00133,Female,31,18-34,Riyadh,Riyadh,Basic,0,1,0,0,2025-01-01,Active
+MBR00134,Male,47,35-49,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00135,Male,19,18-34,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00136,Male,20,18-34,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00137,Female,29,18-34,Riyadh,Riyadh,Standard,1,0,0,0,2025-01-01,Active
+MBR00138,Female,61,50-64,Madinah,Madinah,VIP,1,0,0,0,2025-01-01,Active
+MBR00139,Male,81,65+,Al Zulfi,Al Zulfi,Standard,0,0,1,0,2025-01-01,Active
+MBR00140,Male,25,18-34,Madinah,Madinah,Premium,0,0,0,0,2025-01-01,Active
+MBR00141,Female,76,65+,Jeddah,Jeddah,VIP,1,1,0,0,2025-01-01,Active
+MBR00142,Male,6,0-17,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00143,Female,52,50-64,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00144,Female,39,35-49,Jeddah,Jeddah,Premium,0,0,0,0,2025-01-01,Active
+MBR00145,Female,5,0-17,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00146,Male,56,50-64,Dammam,Dammam,Standard,0,0,0,0,2025-01-01,Active
+MBR00147,Female,40,35-49,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00148,Male,31,18-34,Jeddah,Jeddah,VIP,1,0,0,0,2025-01-01,Active
+MBR00149,Female,31,18-34,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00150,Male,41,35-49,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00151,Male,27,18-34,Dammam,Dammam,Standard,0,0,0,0,2025-01-01,Active
+MBR00152,Male,44,35-49,Jeddah,Jeddah,Premium,0,0,0,0,2025-01-01,Active
+MBR00153,Female,16,0-17,Jeddah,Jeddah,Basic,0,1,0,0,2025-01-01,Active
+MBR00154,Male,37,35-49,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00155,Male,68,65+,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00156,Male,78,65+,Al Zulfi,Al Zulfi,Basic,0,1,0,1,2025-01-01,Active
+MBR00157,Female,58,50-64,Jeddah,Jeddah,Standard,0,0,1,1,2025-01-01,Active
+MBR00158,Female,60,50-64,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00159,Male,66,65+,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00160,Female,30,18-34,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00161,Female,80,65+,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00162,Male,81,65+,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00163,Male,28,18-34,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00164,Female,80,65+,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00165,Male,68,65+,Dammam,Dammam,Basic,1,1,0,0,2025-01-01,Active
+MBR00166,Male,39,35-49,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00167,Female,82,65+,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00168,Female,25,18-34,Madinah,Madinah,Basic,0,0,0,0,2025-01-01,Active
+MBR00169,Female,42,35-49,Makkah,Makkah,Standard,1,0,0,0,2025-01-01,Active
+MBR00170,Male,58,50-64,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00171,Male,80,65+,Jeddah,Jeddah,Standard,0,1,0,0,2025-01-01,Active
+MBR00172,Male,1,0-17,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00173,Female,68,65+,Madinah,Madinah,VIP,0,1,0,0,2025-01-01,Active
+MBR00174,Male,52,50-64,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00175,Male,36,35-49,Madinah,Madinah,Basic,0,0,0,0,2025-01-01,Active
+MBR00176,Female,44,35-49,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00177,Male,51,50-64,Riyadh,Riyadh,Basic,0,0,1,0,2025-01-01,Active
+MBR00178,Female,24,18-34,Riyadh,Riyadh,Standard,0,1,0,0,2025-01-01,Active
+MBR00179,Male,61,50-64,Jeddah,Jeddah,Premium,0,0,0,0,2025-01-01,Active
+MBR00180,Male,22,18-34,Madinah,Madinah,Basic,0,0,0,0,2025-01-01,Active
+MBR00181,Female,62,50-64,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00182,Female,78,65+,Madinah,Madinah,Premium,0,0,1,0,2025-01-01,Active
+MBR00183,Male,39,35-49,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00184,Male,47,35-49,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00185,Female,1,0-17,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00186,Female,35,35-49,Makkah,Makkah,VIP,0,0,0,0,2025-01-01,Active
+MBR00187,Male,11,0-17,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00188,Male,74,65+,Madinah,Madinah,Premium,0,0,0,0,2025-01-01,Active
+MBR00189,Male,59,50-64,Dammam,Dammam,Basic,0,0,0,1,2025-01-01,Active
+MBR00190,Female,71,65+,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00191,Male,49,35-49,Al Zulfi,Al Zulfi,Premium,0,0,0,0,2025-01-01,Active
+MBR00192,Male,16,0-17,Madinah,Madinah,Basic,1,0,0,1,2025-01-01,Active
+MBR00193,Female,80,65+,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00194,Female,16,0-17,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00195,Female,30,18-34,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00196,Male,29,18-34,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00197,Male,20,18-34,Dammam,Dammam,Premium,0,0,0,0,2025-01-01,Active
+MBR00198,Male,2,0-17,Jeddah,Jeddah,Premium,0,0,0,0,2025-01-01,Active
+MBR00199,Male,62,50-64,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00200,Female,13,0-17,Madinah,Madinah,Basic,0,0,0,0,2025-01-01,Active
+MBR00201,Male,1,0-17,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00202,Male,69,65+,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00203,Male,13,0-17,Riyadh,Riyadh,Standard,0,0,0,1,2025-01-01,Active
+MBR00204,Male,15,0-17,Riyadh,Riyadh,Standard,1,0,0,0,2025-01-01,Active
+MBR00205,Female,24,18-34,Dammam,Dammam,Premium,0,0,0,0,2025-01-01,Active
+MBR00206,Male,18,18-34,Al Zulfi,Al Zulfi,Basic,0,1,0,0,2025-01-01,Active
+MBR00207,Male,55,50-64,Dammam,Dammam,VIP,0,0,0,0,2025-01-01,Active
+MBR00208,Female,40,35-49,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00209,Male,50,50-64,Madinah,Madinah,Basic,0,0,0,0,2025-01-01,Active
+MBR00210,Male,6,0-17,Al Zulfi,Al Zulfi,Standard,0,0,0,1,2025-01-01,Active
+MBR00211,Male,61,50-64,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00212,Female,20,18-34,Jeddah,Jeddah,Premium,0,1,0,0,2025-01-01,Active
+MBR00213,Female,77,65+,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00214,Male,40,35-49,Makkah,Makkah,Premium,1,0,1,1,2025-01-01,Active
+MBR00215,Male,20,18-34,Al Zulfi,Al Zulfi,Basic,0,1,0,0,2025-01-01,Active
+MBR00216,Female,58,50-64,Jeddah,Jeddah,Premium,1,1,0,0,2025-01-01,Active
+MBR00217,Female,51,50-64,Madinah,Madinah,Basic,0,0,0,0,2025-01-01,Active
+MBR00218,Male,9,0-17,Madinah,Madinah,Standard,0,1,0,0,2025-01-01,Active
+MBR00219,Female,52,50-64,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00220,Male,53,50-64,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00221,Female,9,0-17,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00222,Female,80,65+,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00223,Male,30,18-34,Jeddah,Jeddah,Standard,0,1,0,0,2025-01-01,Active
+MBR00224,Female,68,65+,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00225,Female,20,18-34,Al Zulfi,Al Zulfi,VIP,0,0,0,0,2025-01-01,Active
+MBR00226,Male,60,50-64,Madinah,Madinah,Basic,0,0,0,0,2025-01-01,Active
+MBR00227,Female,40,35-49,Riyadh,Riyadh,Premium,0,0,1,0,2025-01-01,Active
+MBR00228,Male,19,18-34,Makkah,Makkah,Basic,0,1,0,0,2025-01-01,Active
+MBR00229,Female,42,35-49,Madinah,Madinah,Standard,0,0,1,1,2025-01-01,Active
+MBR00230,Male,68,65+,Jeddah,Jeddah,Premium,0,0,0,0,2025-01-01,Active
+MBR00231,Male,37,35-49,Madinah,Madinah,Basic,0,0,0,0,2025-01-01,Active
+MBR00232,Male,56,50-64,Jeddah,Jeddah,Standard,0,1,0,0,2025-01-01,Active
+MBR00233,Male,17,0-17,Makkah,Makkah,Standard,0,1,0,0,2025-01-01,Active
+MBR00234,Male,39,35-49,Riyadh,Riyadh,Premium,0,0,0,0,2025-01-01,Active
+MBR00235,Female,31,18-34,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00236,Female,15,0-17,Jeddah,Jeddah,Standard,0,1,0,0,2025-01-01,Active
+MBR00237,Female,66,65+,Al Zulfi,Al Zulfi,Premium,0,0,0,0,2025-01-01,Active
+MBR00238,Male,30,18-34,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00239,Male,44,35-49,Madinah,Madinah,Standard,0,1,0,0,2025-01-01,Active
+MBR00240,Female,27,18-34,Dammam,Dammam,Standard,1,0,0,0,2025-01-01,Active
+MBR00241,Male,15,0-17,Riyadh,Riyadh,VIP,0,0,0,0,2025-01-01,Active
+MBR00242,Male,34,18-34,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00243,Female,51,50-64,Makkah,Makkah,Premium,0,1,0,0,2025-01-01,Active
+MBR00244,Female,68,65+,Makkah,Makkah,Basic,1,0,1,0,2025-01-01,Active
+MBR00245,Male,69,65+,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00246,Female,31,18-34,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00247,Female,18,18-34,Al Zulfi,Al Zulfi,Basic,1,0,0,0,2025-01-01,Active
+MBR00248,Female,36,35-49,Al Zulfi,Al Zulfi,VIP,0,1,0,0,2025-01-01,Active
+MBR00249,Female,60,50-64,Dammam,Dammam,Premium,0,0,0,0,2025-01-01,Active
+MBR00250,Male,17,0-17,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00251,Male,12,0-17,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00252,Female,27,18-34,Makkah,Makkah,VIP,0,0,0,0,2025-01-01,Active
+MBR00253,Female,32,18-34,Dammam,Dammam,Basic,0,0,1,0,2025-01-01,Active
+MBR00254,Female,48,35-49,Jeddah,Jeddah,Basic,1,0,0,0,2025-01-01,Active
+MBR00255,Male,40,35-49,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00256,Female,34,18-34,Madinah,Madinah,Basic,0,0,1,0,2025-01-01,Active
+MBR00257,Female,82,65+,Riyadh,Riyadh,Premium,0,0,0,0,2025-01-01,Active
+MBR00258,Female,13,0-17,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00259,Male,63,50-64,Makkah,Makkah,VIP,0,0,0,0,2025-01-01,Active
+MBR00260,Male,54,50-64,Al Zulfi,Al Zulfi,Standard,0,1,0,0,2025-01-01,Active
+MBR00261,Male,21,18-34,Al Zulfi,Al Zulfi,Basic,1,1,0,0,2025-01-01,Active
+MBR00262,Female,10,0-17,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00263,Female,76,65+,Dammam,Dammam,Premium,0,0,0,0,2025-01-01,Active
+MBR00264,Male,24,18-34,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00265,Female,35,35-49,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00266,Female,79,65+,Dammam,Dammam,Standard,0,0,0,0,2025-01-01,Active
+MBR00267,Female,62,50-64,Madinah,Madinah,VIP,0,0,0,0,2025-01-01,Active
+MBR00268,Male,28,18-34,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00269,Male,20,18-34,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00270,Female,35,35-49,Jeddah,Jeddah,Basic,1,0,0,0,2025-01-01,Active
+MBR00271,Male,39,35-49,Al Zulfi,Al Zulfi,Basic,0,0,0,1,2025-01-01,Active
+MBR00272,Female,19,18-34,Riyadh,Riyadh,VIP,0,0,0,0,2025-01-01,Active
+MBR00273,Female,60,50-64,Madinah,Madinah,Standard,0,1,0,0,2025-01-01,Active
+MBR00274,Female,67,65+,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00275,Female,20,18-34,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00276,Male,36,35-49,Riyadh,Riyadh,Premium,0,0,0,0,2025-01-01,Active
+MBR00277,Female,33,18-34,Dammam,Dammam,Standard,0,0,0,1,2025-01-01,Active
+MBR00278,Male,56,50-64,Riyadh,Riyadh,Standard,0,1,0,0,2025-01-01,Active
+MBR00279,Female,49,35-49,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00280,Female,29,18-34,Jeddah,Jeddah,Basic,0,0,1,0,2025-01-01,Active
+MBR00281,Male,45,35-49,Al Zulfi,Al Zulfi,Premium,0,0,1,0,2025-01-01,Active
+MBR00282,Male,46,35-49,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00283,Female,68,65+,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00284,Male,58,50-64,Al Zulfi,Al Zulfi,VIP,0,0,0,0,2025-01-01,Active
+MBR00285,Female,6,0-17,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00286,Male,52,50-64,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00287,Male,51,50-64,Jeddah,Jeddah,Premium,0,0,0,0,2025-01-01,Active
+MBR00288,Male,32,18-34,Dammam,Dammam,Standard,0,0,1,0,2025-01-01,Active
+MBR00289,Female,82,65+,Makkah,Makkah,Premium,0,0,1,0,2025-01-01,Active
+MBR00290,Male,80,65+,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00291,Female,80,65+,Madinah,Madinah,VIP,0,0,0,0,2025-01-01,Active
+MBR00292,Male,39,35-49,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00293,Female,5,0-17,Dammam,Dammam,Standard,0,0,0,0,2025-01-01,Active
+MBR00294,Male,18,18-34,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00295,Female,31,18-34,Al Zulfi,Al Zulfi,Standard,0,1,1,0,2025-01-01,Active
+MBR00296,Female,20,18-34,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00297,Female,81,65+,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00298,Female,11,0-17,Makkah,Makkah,Standard,1,0,0,0,2025-01-01,Active
+MBR00299,Male,19,18-34,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00300,Male,9,0-17,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00301,Male,22,18-34,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00302,Female,43,35-49,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00303,Male,4,0-17,Makkah,Makkah,Premium,1,1,0,0,2025-01-01,Active
+MBR00304,Female,7,0-17,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00305,Male,51,50-64,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00306,Male,4,0-17,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00307,Female,81,65+,Makkah,Makkah,VIP,0,0,0,1,2025-01-01,Active
+MBR00308,Female,6,0-17,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00309,Male,24,18-34,Riyadh,Riyadh,Standard,0,1,0,0,2025-01-01,Active
+MBR00310,Male,42,35-49,Riyadh,Riyadh,Premium,0,0,0,0,2025-01-01,Active
+MBR00311,Male,74,65+,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00312,Female,64,50-64,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00313,Female,8,0-17,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00314,Male,50,50-64,Makkah,Makkah,Premium,0,0,0,0,2025-01-01,Active
+MBR00315,Female,47,35-49,Dammam,Dammam,VIP,0,0,0,0,2025-01-01,Active
+MBR00316,Male,13,0-17,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00317,Female,78,65+,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00318,Female,7,0-17,Makkah,Makkah,Standard,1,0,0,0,2025-01-01,Active
+MBR00319,Male,82,65+,Jeddah,Jeddah,Basic,1,0,0,1,2025-01-01,Active
+MBR00320,Male,76,65+,Dammam,Dammam,Standard,0,1,0,0,2025-01-01,Active
+MBR00321,Male,63,50-64,Makkah,Makkah,VIP,0,0,0,0,2025-01-01,Active
+MBR00322,Male,14,0-17,Dammam,Dammam,Basic,0,0,1,0,2025-01-01,Active
+MBR00323,Female,16,0-17,Al Zulfi,Al Zulfi,VIP,0,0,0,1,2025-01-01,Active
+MBR00324,Female,44,35-49,Dammam,Dammam,Premium,1,0,0,0,2025-01-01,Active
+MBR00325,Male,75,65+,Dammam,Dammam,Basic,0,1,0,0,2025-01-01,Active
+MBR00326,Male,54,50-64,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00327,Female,69,65+,Al Zulfi,Al Zulfi,Basic,1,0,0,0,2025-01-01,Active
+MBR00328,Male,71,65+,Dammam,Dammam,Premium,0,1,0,0,2025-01-01,Active
+MBR00329,Female,71,65+,Riyadh,Riyadh,Premium,0,0,0,0,2025-01-01,Active
+MBR00330,Male,25,18-34,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00331,Male,58,50-64,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00332,Male,62,50-64,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00333,Male,33,18-34,Dammam,Dammam,Standard,0,0,0,0,2025-01-01,Active
+MBR00334,Female,31,18-34,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00335,Male,16,0-17,Al Zulfi,Al Zulfi,Premium,0,0,0,0,2025-01-01,Active
+MBR00336,Male,78,65+,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00337,Female,19,18-34,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00338,Female,74,65+,Dammam,Dammam,Standard,0,0,0,0,2025-01-01,Active
+MBR00339,Male,80,65+,Riyadh,Riyadh,Standard,1,1,0,0,2025-01-01,Active
+MBR00340,Female,56,50-64,Dammam,Dammam,Basic,1,0,0,0,2025-01-01,Active
+MBR00341,Male,8,0-17,Dammam,Dammam,Standard,0,0,0,0,2025-01-01,Active
+MBR00342,Female,50,50-64,Madinah,Madinah,Basic,0,0,0,1,2025-01-01,Active
+MBR00343,Male,68,65+,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00344,Female,12,0-17,Riyadh,Riyadh,Premium,0,0,0,0,2025-01-01,Active
+MBR00345,Male,14,0-17,Makkah,Makkah,Standard,0,1,0,0,2025-01-01,Active
+MBR00346,Male,40,35-49,Jeddah,Jeddah,Standard,0,1,0,0,2025-01-01,Active
+MBR00347,Female,16,0-17,Al Zulfi,Al Zulfi,VIP,0,0,0,0,2025-01-01,Active
+MBR00348,Female,1,0-17,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00349,Female,58,50-64,Al Zulfi,Al Zulfi,Premium,0,0,0,0,2025-01-01,Active
+MBR00350,Female,1,0-17,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00351,Male,76,65+,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00352,Male,1,0-17,Jeddah,Jeddah,Standard,0,1,0,0,2025-01-01,Active
+MBR00353,Female,30,18-34,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00354,Female,80,65+,Makkah,Makkah,Standard,0,1,0,0,2025-01-01,Active
+MBR00355,Female,32,18-34,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00356,Female,42,35-49,Al Zulfi,Al Zulfi,Premium,0,0,0,0,2025-01-01,Active
+MBR00357,Male,14,0-17,Riyadh,Riyadh,Basic,0,1,0,0,2025-01-01,Active
+MBR00358,Female,55,50-64,Dammam,Dammam,VIP,0,1,0,0,2025-01-01,Active
+MBR00359,Male,64,50-64,Al Zulfi,Al Zulfi,VIP,0,0,0,0,2025-01-01,Active
+MBR00360,Male,12,0-17,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00361,Female,53,50-64,Riyadh,Riyadh,Premium,0,0,0,0,2025-01-01,Active
+MBR00362,Female,8,0-17,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00363,Female,6,0-17,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00364,Female,21,18-34,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00365,Female,44,35-49,Madinah,Madinah,Premium,0,1,0,0,2025-01-01,Active
+MBR00366,Male,55,50-64,Madinah,Madinah,Basic,0,0,0,0,2025-01-01,Active
+MBR00367,Male,37,35-49,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00368,Female,37,35-49,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00369,Male,81,65+,Riyadh,Riyadh,Standard,1,0,0,0,2025-01-01,Active
+MBR00370,Male,38,35-49,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00371,Male,70,65+,Riyadh,Riyadh,VIP,0,0,0,0,2025-01-01,Active
+MBR00372,Male,41,35-49,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00373,Female,49,35-49,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00374,Female,57,50-64,Riyadh,Riyadh,Standard,1,0,0,0,2025-01-01,Active
+MBR00375,Female,73,65+,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00376,Female,12,0-17,Madinah,Madinah,Basic,0,0,1,0,2025-01-01,Active
+MBR00377,Female,7,0-17,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00378,Female,7,0-17,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00379,Female,2,0-17,Dammam,Dammam,VIP,1,0,0,0,2025-01-01,Active
+MBR00380,Male,60,50-64,Jeddah,Jeddah,Basic,0,1,0,0,2025-01-01,Active
+MBR00381,Female,50,50-64,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00382,Male,31,18-34,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00383,Female,15,0-17,Al Zulfi,Al Zulfi,VIP,1,0,0,0,2025-01-01,Active
+MBR00384,Male,32,18-34,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00385,Female,29,18-34,Riyadh,Riyadh,VIP,0,1,0,0,2025-01-01,Active
+MBR00386,Male,77,65+,Riyadh,Riyadh,Basic,1,0,0,0,2025-01-01,Active
+MBR00387,Female,19,18-34,Makkah,Makkah,Standard,0,1,1,0,2025-01-01,Active
+MBR00388,Female,36,35-49,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00389,Female,10,0-17,Madinah,Madinah,Premium,0,1,0,0,2025-01-01,Active
+MBR00390,Male,79,65+,Al Zulfi,Al Zulfi,Standard,1,0,0,0,2025-01-01,Active
+MBR00391,Female,51,50-64,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00392,Male,23,18-34,Riyadh,Riyadh,VIP,0,0,0,0,2025-01-01,Active
+MBR00393,Male,51,50-64,Al Zulfi,Al Zulfi,Basic,0,0,1,0,2025-01-01,Active
+MBR00394,Female,8,0-17,Makkah,Makkah,Basic,0,1,0,0,2025-01-01,Active
+MBR00395,Male,40,35-49,Riyadh,Riyadh,Basic,1,0,0,0,2025-01-01,Active
+MBR00396,Male,54,50-64,Jeddah,Jeddah,Standard,0,1,0,0,2025-01-01,Active
+MBR00397,Male,60,50-64,Makkah,Makkah,Standard,0,1,0,1,2025-01-01,Active
+MBR00398,Male,36,35-49,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00399,Female,57,50-64,Dammam,Dammam,Standard,0,1,0,0,2025-01-01,Active
+MBR00400,Female,59,50-64,Riyadh,Riyadh,VIP,0,0,0,0,2025-01-01,Active
+MBR00401,Male,66,65+,Al Zulfi,Al Zulfi,Premium,0,0,0,0,2025-01-01,Active
+MBR00402,Female,48,35-49,Al Zulfi,Al Zulfi,Premium,0,0,0,0,2025-01-01,Active
+MBR00403,Female,42,35-49,Dammam,Dammam,Premium,0,0,0,0,2025-01-01,Active
+MBR00404,Male,22,18-34,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00405,Female,81,65+,Jeddah,Jeddah,Premium,0,1,0,0,2025-01-01,Active
+MBR00406,Male,63,50-64,Dammam,Dammam,Premium,0,0,0,0,2025-01-01,Active
+MBR00407,Male,13,0-17,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00408,Female,81,65+,Jeddah,Jeddah,Premium,0,0,0,0,2025-01-01,Active
+MBR00409,Female,9,0-17,Dammam,Dammam,Basic,1,0,0,0,2025-01-01,Active
+MBR00410,Female,56,50-64,Madinah,Madinah,VIP,0,0,0,1,2025-01-01,Active
+MBR00411,Male,30,18-34,Riyadh,Riyadh,Basic,1,1,0,0,2025-01-01,Active
+MBR00412,Female,79,65+,Makkah,Makkah,Basic,1,0,0,0,2025-01-01,Active
+MBR00413,Male,16,0-17,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00414,Female,67,65+,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00415,Female,34,18-34,Makkah,Makkah,Standard,0,1,0,0,2025-01-01,Active
+MBR00416,Male,63,50-64,Dammam,Dammam,Standard,0,0,1,0,2025-01-01,Active
+MBR00417,Male,2,0-17,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00418,Female,70,65+,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00419,Male,7,0-17,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00420,Female,34,18-34,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00421,Male,64,50-64,Jeddah,Jeddah,Standard,0,0,1,0,2025-01-01,Active
+MBR00422,Male,25,18-34,Riyadh,Riyadh,Basic,0,0,1,0,2025-01-01,Active
+MBR00423,Female,64,50-64,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00424,Male,79,65+,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00425,Male,56,50-64,Jeddah,Jeddah,VIP,0,0,0,0,2025-01-01,Active
+MBR00426,Male,68,65+,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00427,Male,79,65+,Madinah,Madinah,Premium,1,0,0,0,2025-01-01,Active
+MBR00428,Female,65,65+,Riyadh,Riyadh,Premium,0,0,0,0,2025-01-01,Active
+MBR00429,Male,6,0-17,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00430,Male,68,65+,Makkah,Makkah,Standard,1,0,0,0,2025-01-01,Active
+MBR00431,Female,34,18-34,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00432,Male,42,35-49,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00433,Male,43,35-49,Madinah,Madinah,Basic,0,1,0,0,2025-01-01,Active
+MBR00434,Female,38,35-49,Makkah,Makkah,Basic,1,0,0,0,2025-01-01,Active
+MBR00435,Female,66,65+,Dammam,Dammam,Premium,0,0,0,0,2025-01-01,Active
+MBR00436,Male,21,18-34,Makkah,Makkah,Standard,1,0,0,0,2025-01-01,Active
+MBR00437,Female,60,50-64,Riyadh,Riyadh,VIP,0,0,1,0,2025-01-01,Active
+MBR00438,Male,66,65+,Makkah,Makkah,Premium,0,0,0,0,2025-01-01,Active
+MBR00439,Female,67,65+,Dammam,Dammam,Basic,1,0,0,1,2025-01-01,Active
+MBR00440,Male,64,50-64,Al Zulfi,Al Zulfi,Standard,0,1,0,0,2025-01-01,Active
+MBR00441,Male,46,35-49,Jeddah,Jeddah,VIP,0,0,0,1,2025-01-01,Active
+MBR00442,Male,31,18-34,Al Zulfi,Al Zulfi,Premium,1,0,0,0,2025-01-01,Active
+MBR00443,Male,22,18-34,Jeddah,Jeddah,Basic,1,0,0,0,2025-01-01,Active
+MBR00444,Female,36,35-49,Riyadh,Riyadh,Premium,1,1,0,0,2025-01-01,Active
+MBR00445,Female,61,50-64,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00446,Male,30,18-34,Al Zulfi,Al Zulfi,Standard,0,1,1,0,2025-01-01,Active
+MBR00447,Male,2,0-17,Dammam,Dammam,Standard,0,0,1,1,2025-01-01,Active
+MBR00448,Female,70,65+,Riyadh,Riyadh,VIP,0,0,0,1,2025-01-01,Active
+MBR00449,Female,75,65+,Dammam,Dammam,Premium,0,1,1,1,2025-01-01,Active
+MBR00450,Male,18,18-34,Dammam,Dammam,Standard,0,0,0,0,2025-01-01,Active
+MBR00451,Male,34,18-34,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active
+MBR00452,Female,52,50-64,Jeddah,Jeddah,VIP,0,0,0,0,2025-01-01,Active
+MBR00453,Male,46,35-49,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00454,Male,24,18-34,Riyadh,Riyadh,Basic,0,1,0,0,2025-01-01,Active
+MBR00455,Male,20,18-34,Dammam,Dammam,Premium,0,0,0,0,2025-01-01,Active
+MBR00456,Male,50,50-64,Makkah,Makkah,Basic,0,0,0,1,2025-01-01,Active
+MBR00457,Female,80,65+,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00458,Female,49,35-49,Dammam,Dammam,Standard,0,0,0,0,2025-01-01,Active
+MBR00459,Female,82,65+,Al Zulfi,Al Zulfi,Basic,0,0,1,0,2025-01-01,Active
+MBR00460,Female,23,18-34,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00461,Male,34,18-34,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00462,Female,63,50-64,Riyadh,Riyadh,Standard,1,1,0,0,2025-01-01,Active
+MBR00463,Female,58,50-64,Riyadh,Riyadh,Premium,0,0,0,0,2025-01-01,Active
+MBR00464,Male,50,50-64,Al Zulfi,Al Zulfi,Basic,0,0,0,1,2025-01-01,Active
+MBR00465,Male,39,35-49,Jeddah,Jeddah,Premium,0,0,0,0,2025-01-01,Active
+MBR00466,Male,69,65+,Madinah,Madinah,Basic,1,0,0,0,2025-01-01,Active
+MBR00467,Female,36,35-49,Jeddah,Jeddah,Standard,0,1,0,0,2025-01-01,Active
+MBR00468,Male,20,18-34,Madinah,Madinah,VIP,0,0,0,0,2025-01-01,Active
+MBR00469,Male,56,50-64,Makkah,Makkah,Premium,0,1,0,0,2025-01-01,Active
+MBR00470,Female,2,0-17,Madinah,Madinah,Premium,0,0,0,0,2025-01-01,Active
+MBR00471,Female,54,50-64,Riyadh,Riyadh,Premium,0,0,0,0,2025-01-01,Active
+MBR00472,Male,5,0-17,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00473,Male,18,18-34,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00474,Female,45,35-49,Dammam,Dammam,Premium,0,1,0,0,2025-01-01,Active
+MBR00475,Male,62,50-64,Al Zulfi,Al Zulfi,Standard,1,0,0,0,2025-01-01,Active
+MBR00476,Male,39,35-49,Jeddah,Jeddah,Standard,0,1,0,0,2025-01-01,Active
+MBR00477,Female,40,35-49,Jeddah,Jeddah,Standard,0,1,0,0,2025-01-01,Active
+MBR00478,Female,60,50-64,Riyadh,Riyadh,Premium,0,0,1,0,2025-01-01,Active
+MBR00479,Female,20,18-34,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00480,Female,36,35-49,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00481,Female,29,18-34,Makkah,Makkah,Standard,0,1,0,0,2025-01-01,Active
+MBR00482,Female,7,0-17,Jeddah,Jeddah,VIP,0,0,0,0,2025-01-01,Active
+MBR00483,Male,32,18-34,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00484,Male,38,35-49,Dammam,Dammam,VIP,1,0,0,0,2025-01-01,Active
+MBR00485,Female,1,0-17,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00486,Female,4,0-17,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00487,Male,47,35-49,Al Zulfi,Al Zulfi,Basic,0,1,0,0,2025-01-01,Active
+MBR00488,Female,44,35-49,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00489,Male,36,35-49,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00490,Female,53,50-64,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00491,Female,44,35-49,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00492,Male,43,35-49,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00493,Male,17,0-17,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00494,Female,24,18-34,Al Zulfi,Al Zulfi,VIP,0,0,0,0,2025-01-01,Active
+MBR00495,Male,44,35-49,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00496,Male,56,50-64,Al Zulfi,Al Zulfi,VIP,0,0,0,0,2025-01-01,Active
+MBR00497,Male,1,0-17,Makkah,Makkah,Premium,1,1,0,0,2025-01-01,Active
+MBR00498,Female,19,18-34,Makkah,Makkah,Premium,0,1,0,0,2025-01-01,Active
+MBR00499,Male,65,65+,Jeddah,Jeddah,Standard,0,0,0,1,2025-01-01,Active
+MBR00500,Male,54,50-64,Makkah,Makkah,Basic,1,0,0,0,2025-01-01,Active
+MBR00501,Female,26,18-34,Makkah,Makkah,Basic,1,0,0,0,2025-01-01,Active
+MBR00502,Male,20,18-34,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00503,Male,40,35-49,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00504,Male,67,65+,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00505,Female,55,50-64,Dammam,Dammam,Basic,1,0,0,0,2025-01-01,Active
+MBR00506,Female,11,0-17,Madinah,Madinah,Basic,0,0,0,0,2025-01-01,Active
+MBR00507,Male,39,35-49,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00508,Female,10,0-17,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00509,Male,3,0-17,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00510,Female,39,35-49,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00511,Male,17,0-17,Dammam,Dammam,Standard,0,0,1,0,2025-01-01,Active
+MBR00512,Female,29,18-34,Makkah,Makkah,Premium,0,1,0,0,2025-01-01,Active
+MBR00513,Male,12,0-17,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00514,Male,41,35-49,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00515,Male,55,50-64,Al Zulfi,Al Zulfi,Premium,0,0,1,0,2025-01-01,Active
+MBR00516,Male,41,35-49,Madinah,Madinah,Basic,0,1,0,0,2025-01-01,Active
+MBR00517,Female,75,65+,Jeddah,Jeddah,VIP,0,0,0,0,2025-01-01,Active
+MBR00518,Female,35,35-49,Makkah,Makkah,VIP,0,0,0,0,2025-01-01,Active
+MBR00519,Male,38,35-49,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00520,Female,57,50-64,Dammam,Dammam,Standard,0,0,0,0,2025-01-01,Active
+MBR00521,Male,74,65+,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00522,Female,20,18-34,Makkah,Makkah,Standard,0,0,0,1,2025-01-01,Active
+MBR00523,Female,3,0-17,Dammam,Dammam,VIP,0,1,0,0,2025-01-01,Active
+MBR00524,Female,43,35-49,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00525,Male,65,65+,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00526,Male,25,18-34,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00527,Female,38,35-49,Al Zulfi,Al Zulfi,Basic,0,0,1,0,2025-01-01,Active
+MBR00528,Male,30,18-34,Madinah,Madinah,Standard,0,1,0,0,2025-01-01,Active
+MBR00529,Female,57,50-64,Riyadh,Riyadh,Premium,0,0,0,0,2025-01-01,Active
+MBR00530,Female,14,0-17,Dammam,Dammam,Basic,0,0,0,1,2025-01-01,Active
+MBR00531,Male,60,50-64,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00532,Female,36,35-49,Riyadh,Riyadh,Premium,0,0,1,0,2025-01-01,Active
+MBR00533,Male,54,50-64,Riyadh,Riyadh,Basic,0,0,0,0,2025-01-01,Active
+MBR00534,Male,44,35-49,Jeddah,Jeddah,Premium,0,0,1,0,2025-01-01,Active
+MBR00535,Male,36,35-49,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00536,Female,57,50-64,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00537,Female,20,18-34,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00538,Female,82,65+,Jeddah,Jeddah,Basic,1,0,0,0,2025-01-01,Active
+MBR00539,Male,37,35-49,Riyadh,Riyadh,Basic,0,0,1,0,2025-01-01,Active
+MBR00540,Female,14,0-17,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00541,Female,6,0-17,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00542,Female,22,18-34,Makkah,Makkah,VIP,0,0,0,0,2025-01-01,Active
+MBR00543,Female,79,65+,Makkah,Makkah,Standard,0,0,1,0,2025-01-01,Active
+MBR00544,Male,13,0-17,Makkah,Makkah,Basic,0,1,1,0,2025-01-01,Active
+MBR00545,Female,19,18-34,Jeddah,Jeddah,Premium,0,0,0,0,2025-01-01,Active
+MBR00546,Male,12,0-17,Riyadh,Riyadh,VIP,0,0,0,0,2025-01-01,Active
+MBR00547,Female,74,65+,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00548,Female,70,65+,Jeddah,Jeddah,Premium,0,0,0,0,2025-01-01,Active
+MBR00549,Female,42,35-49,Makkah,Makkah,VIP,0,0,0,0,2025-01-01,Active
+MBR00550,Female,72,65+,Makkah,Makkah,Premium,0,0,0,0,2025-01-01,Active
+MBR00551,Female,74,65+,Jeddah,Jeddah,Standard,0,0,0,1,2025-01-01,Active
+MBR00552,Male,46,35-49,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00553,Male,7,0-17,Dammam,Dammam,Standard,0,0,0,0,2025-01-01,Active
+MBR00554,Male,63,50-64,Dammam,Dammam,Standard,1,0,0,0,2025-01-01,Active
+MBR00555,Male,29,18-34,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00556,Female,64,50-64,Dammam,Dammam,VIP,1,0,0,0,2025-01-01,Active
+MBR00557,Female,9,0-17,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00558,Male,20,18-34,Madinah,Madinah,Basic,0,0,0,0,2025-01-01,Active
+MBR00559,Male,7,0-17,Madinah,Madinah,Basic,0,0,0,0,2025-01-01,Active
+MBR00560,Male,69,65+,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00561,Female,61,50-64,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00562,Female,51,50-64,Jeddah,Jeddah,Premium,0,0,1,0,2025-01-01,Active
+MBR00563,Male,45,35-49,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00564,Male,8,0-17,Jeddah,Jeddah,Basic,0,1,0,0,2025-01-01,Active
+MBR00565,Male,76,65+,Madinah,Madinah,Standard,0,0,0,1,2025-01-01,Active
+MBR00566,Male,71,65+,Riyadh,Riyadh,Premium,0,0,0,0,2025-01-01,Active
+MBR00567,Female,7,0-17,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00568,Male,17,0-17,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00569,Female,36,35-49,Madinah,Madinah,Basic,1,0,0,0,2025-01-01,Active
+MBR00570,Male,73,65+,Riyadh,Riyadh,Basic,0,1,0,0,2025-01-01,Active
+MBR00571,Male,3,0-17,Dammam,Dammam,Standard,0,0,0,0,2025-01-01,Active
+MBR00572,Female,76,65+,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00573,Female,82,65+,Madinah,Madinah,VIP,1,0,0,0,2025-01-01,Active
+MBR00574,Male,32,18-34,Dammam,Dammam,Standard,0,0,0,1,2025-01-01,Active
+MBR00575,Male,77,65+,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00576,Female,76,65+,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00577,Female,43,35-49,Makkah,Makkah,Standard,0,0,0,0,2025-01-01,Active
+MBR00578,Female,61,50-64,Riyadh,Riyadh,Standard,0,0,0,0,2025-01-01,Active
+MBR00579,Female,49,35-49,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00580,Female,26,18-34,Makkah,Makkah,Basic,0,1,0,0,2025-01-01,Active
+MBR00581,Female,26,18-34,Riyadh,Riyadh,VIP,0,0,0,0,2025-01-01,Active
+MBR00582,Female,53,50-64,Madinah,Madinah,Standard,0,0,0,0,2025-01-01,Active
+MBR00583,Female,16,0-17,Jeddah,Jeddah,Standard,0,0,0,0,2025-01-01,Active
+MBR00584,Male,25,18-34,Riyadh,Riyadh,Standard,0,1,0,0,2025-01-01,Active
+MBR00585,Female,50,50-64,Dammam,Dammam,Basic,0,0,0,0,2025-01-01,Active
+MBR00586,Male,42,35-49,Madinah,Madinah,Premium,0,0,0,0,2025-01-01,Active
+MBR00587,Male,21,18-34,Jeddah,Jeddah,Standard,0,1,0,0,2025-01-01,Active
+MBR00588,Female,9,0-17,Dammam,Dammam,Premium,0,0,0,0,2025-01-01,Active
+MBR00589,Male,68,65+,Madinah,Madinah,Basic,0,0,0,0,2025-01-01,Active
+MBR00590,Female,52,50-64,Jeddah,Jeddah,Standard,1,0,0,0,2025-01-01,Active
+MBR00591,Male,35,35-49,Makkah,Makkah,Basic,0,0,0,0,2025-01-01,Active
+MBR00592,Male,27,18-34,Dammam,Dammam,Standard,0,0,0,0,2025-01-01,Active
+MBR00593,Female,52,50-64,Jeddah,Jeddah,Basic,0,0,0,0,2025-01-01,Active
+MBR00594,Female,3,0-17,Dammam,Dammam,Standard,0,0,0,0,2025-01-01,Active
+MBR00595,Female,23,18-34,Dammam,Dammam,VIP,0,0,0,0,2025-01-01,Active
+MBR00596,Male,30,18-34,Al Zulfi,Al Zulfi,Standard,0,0,0,0,2025-01-01,Active
+MBR00597,Male,17,0-17,Jeddah,Jeddah,Standard,1,0,0,0,2025-01-01,Active
+MBR00598,Male,71,65+,Al Zulfi,Al Zulfi,Premium,0,0,0,0,2025-01-01,Active
+MBR00599,Female,78,65+,Makkah,Makkah,Standard,0,0,1,0,2025-01-01,Active
+MBR00600,Male,17,0-17,Al Zulfi,Al Zulfi,Basic,0,0,0,0,2025-01-01,Active

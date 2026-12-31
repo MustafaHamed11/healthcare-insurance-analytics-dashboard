@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "3c1b8e3c2c24aa9a39f6",
+  "position": {
+    "x": 20,
+    "y": 180,
+    "z": 0,
+    "width": 900,
+    "height": 500,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_member"
+                    }
+                  },
+                  "Property": "plan_type"
+                }
+              },
+              "queryRef": "dim_member.plan_type",
+              "nativeQueryRef": "plan_type"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_claims"
+                    }
+                  },
+                  "Property": "Total Members"
+                }
+              },
+              "queryRef": "fact_claims.Total Members",
+              "nativeQueryRef": "Total Members"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

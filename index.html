@@ -1,0 +1,1994 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:,">
+<title>Healthcare Insurance Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#150826; --ink:#f7f3ff; --muted:#cfc4f2; --faint:#a99bd6;
+  --glass:rgba(255,255,255,.085); --glass2:rgba(255,255,255,.13);
+  --border:rgba(255,255,255,.22); --border-soft:rgba(255,255,255,.14);
+  --violet:#a78bfa; --purple:#8b5cf6; --teal:#2dd4bf; --blue:#60a5fa;
+  --pink:#f472b6; --amber:#fbbf24; --red:#fb7185; --green:#34d399;
+  --shadow:0 18px 50px rgba(5,0,25,.45), inset 0 1px 0 rgba(255,255,255,.18);
+  --radius:22px;
+}
+body.light{
+  --bg:#e9e4fb; --ink:#241145; --muted:#4c3a7d; --faint:#6d5aa3;
+  --glass:rgba(255,255,255,.55); --glass2:rgba(255,255,255,.75);
+  --border:rgba(255,255,255,.85); --border-soft:rgba(109,64,217,.18);
+  --shadow:0 18px 45px rgba(76,29,149,.18), inset 0 1px 0 rgba(255,255,255,.9);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;
+  padding:14px 14px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden;transition:background .3s,color .3s}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(900px 600px at 12% -10%,rgba(139,92,246,.75),transparent 60%),
+  radial-gradient(800px 560px at 95% 8%,rgba(45,212,191,.45),transparent 60%),
+  radial-gradient(900px 700px at 55% 110%,rgba(219,39,119,.42),transparent 62%),
+  radial-gradient(600px 500px at 85% 70%,rgba(59,130,246,.4),transparent 60%),
+  linear-gradient(150deg,#1d0b3d 0%,#2a1060 42%,#0d2b4d 78%,#07332f 100%)}
+body.light .aurora{background:
+  radial-gradient(900px 600px at 12% -10%,rgba(167,139,250,.85),transparent 60%),
+  radial-gradient(800px 560px at 95% 8%,rgba(94,234,212,.8),transparent 60%),
+  radial-gradient(900px 700px at 55% 110%,rgba(249,168,212,.75),transparent 62%),
+  linear-gradient(150deg,#ddd0ff,#c7e8ff 55%,#c9f5e8)}
+.aurora::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.4px);background-size:90px 90px;opacity:.16}
+.wrap{max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.island{background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:var(--shadow);padding:20px}
+header.island{position:sticky;top:10px;z-index:30;padding:16px 20px}
+.head-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(22px,3.4vw,34px);margin:0;letter-spacing:-.02em;line-height:1.1}
+h1 .grad{background:linear-gradient(92deg,var(--violet),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin:6px 0 0;font-size:14px;max-width:760px;line-height:1.5}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;
+  background:rgba(251,191,36,.18);border:1px solid rgba(251,191,36,.5);color:var(--amber)}
+body.light .badge{color:#92400e}
+.head-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,select,input{font:inherit;color:var(--ink)}
+.btn{min-height:40px;padding:9px 16px;border-radius:999px;border:1px solid var(--border);cursor:pointer;font-weight:700;font-size:14px;
+  background:var(--glass2);backdrop-filter:blur(12px);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px);background:rgba(167,139,250,.3)}
+.btn.primary{background:linear-gradient(92deg,#7c3aed,#0d9488);color:#fff;border-color:rgba(255,255,255,.4)}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tab{min-height:40px;padding:9px 15px;border-radius:999px;border:1px solid var(--border-soft);background:rgba(255,255,255,.05);
+  cursor:pointer;font-weight:700;font-size:13.5px;color:var(--muted);transition:all .15s}
+body.light .tab{background:rgba(255,255,255,.45)}
+.tab:hover{color:var(--ink);border-color:var(--border)}
+.tab.active{background:linear-gradient(92deg,rgba(124,58,237,.85),rgba(13,148,136,.85));color:#fff;border-color:rgba(255,255,255,.45);
+  box-shadow:0 8px 24px rgba(124,58,237,.45)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:12px;align-items:end}
+.filters h2{grid-column:1/-1;margin:0;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+select,input[type=search]{min-height:42px;border-radius:13px;border:1px solid var(--border);padding:8px 11px;font-size:14px;font-weight:600;
+  background:rgba(30,10,70,.55);backdrop-filter:blur(10px);width:100%}
+body.light select,body.light input[type=search]{background:rgba(255,255,255,.75)}
+select:focus,input:focus,.btn:focus-visible,.tab:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.filter-note{grid-column:1/-1;font-size:12.5px;color:var(--faint);margin:0}
+section.page{display:none;flex-direction:column;gap:16px}
+section.page.active{display:flex}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}
+.kpi{padding:17px 18px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--purple),var(--teal));opacity:.85}
+.kpi .lbl{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+.kpi .val{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.02em;margin:7px 0 4px;font-variant-numeric:tabular-nums}
+.kpi .meta{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.deltas{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--faint);font-weight:600}
+.chip{font-weight:800;padding:1px 7px;border-radius:999px;font-size:11.5px}
+.chip.up{background:rgba(52,211,153,.18);color:var(--green)}
+.chip.down{background:rgba(251,113,133,.18);color:var(--red)}
+body.light .chip.up{color:#047857}body.light .chip.down{color:#be123c}
+.spark{flex:none;opacity:.95}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.panel h3{margin:0 0 4px;font-size:17px;letter-spacing:-.01em}
+.panel .hint{color:var(--faint);font-size:12.5px;margin:0 0 14px;line-height:1.45}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar-row{display:grid;grid-template-columns:minmax(96px,150px) 1fr auto;gap:10px;align-items:center;font-size:13px}
+.bar-row .name{font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{height:15px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--border-soft);overflow:hidden}
+body.light .bar-track{background:rgba(109,64,217,.1)}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--purple),var(--teal));min-width:3px;transition:width .5s ease}
+.bar-row .amt{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.donut-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.donut-wrap .legend{flex-direction:column;gap:7px;margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--border-soft);font-variant-numeric:tabular-nums;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+tbody tr:hover{background:rgba(167,139,250,.12)}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;border:1px solid var(--border-soft)}
+.pill.good{background:rgba(52,211,153,.16);color:var(--green)}
+.pill.warn{background:rgba(251,191,36,.16);color:var(--amber)}
+.pill.bad{background:rgba(251,113,133,.16);color:var(--red)}
+body.light .pill.good{color:#047857}body.light .pill.warn{color:#92400e}body.light .pill.bad{color:#be123c}
+.alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+.alert{padding:15px 17px;border-radius:18px;border:1px solid var(--border);background:var(--glass);backdrop-filter:blur(18px) saturate(150%)}
+.alert.red{border-color:rgba(251,113,133,.65);background:rgba(251,113,133,.13)}
+.alert.amber{border-color:rgba(251,191,36,.6);background:rgba(251,191,36,.12)}
+.alert.ok{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.11)}
+.alert b{display:block;font-size:14.5px;margin-bottom:4px}
+.alert span{font-size:13px;color:var(--muted);line-height:1.5}
+.insights{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.insights b{color:var(--ink)}
+.funnel{display:flex;flex-direction:column;gap:10px}
+.funnel .step{border-radius:15px;padding:12px 16px;color:#fff;font-weight:700;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  border:1px solid rgba(255,255,255,.35);min-width:190px;transition:width .5s ease}
+.heat{width:100%;border-collapse:separate;border-spacing:4px;font-size:11.5px}
+.heat th{padding:4px;text-align:center}
+.heat td{border:none;border-radius:9px;text-align:center;padding:8px 3px;font-weight:700;color:#fff}
+.heat td.rowh{background:transparent;color:var(--muted);text-align:left;font-weight:700}
+.table-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.table-tools>*{flex:1 1 180px}
+code,.mono{font-family:"IBM Plex Mono",monospace}
+footer{color:var(--faint);font-size:12.5px;text-align:center;padding:4px 10px 18px;line-height:1.6}
+.empty{color:var(--muted);font-size:14px;padding:14px 0}
+@media (max-width:640px){
+  body{padding:10px 10px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .island{padding:16px;border-radius:19px}
+  header.island{top:6px;padding:14px 16px}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:11px}
+  th,td{padding:8px 5px;font-size:12px}
+  .hide-m{display:none}
+  .bar-row{grid-template-columns:minmax(80px,110px) 1fr auto}
+  .heat{font-size:10px;border-spacing:3px}
+  .heat td{padding:6px 2px}
+}
+/* Upload */
+.upload-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+.upload-head h2{margin:0;font-size:19px;letter-spacing:-.01em}
+.upload-head p{margin:6px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55;max-width:820px}
+.dropzone{margin-top:16px;border:2px dashed rgba(45,212,191,.55);border-radius:19px;padding:26px 18px;text-align:center;
+  background:rgba(45,212,191,.07);transition:all .15s;cursor:pointer}
+.dropzone:hover,.dropzone.drag{border-color:var(--teal);background:rgba(45,212,191,.16);transform:translateY(-1px)}
+.dropzone .big{font-size:17px;font-weight:800}
+.dropzone .small{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.55}
+.upload-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px;align-items:center}
+.upload-actions .sep{flex:1}
+.tpl-label{font-size:12.5px;font-weight:700;color:var(--muted)}
+.btn.small{min-height:36px;padding:7px 13px;font-size:13px}
+.btn.danger{border-color:rgba(251,113,133,.6)}
+.progress-wrap{display:none;margin-top:14px}
+.progress-wrap.on{display:block}
+.progress-track{height:12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--border-soft);overflow:hidden}
+.progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--purple),var(--teal));transition:width .25s ease}
+.progress-txt{font-size:13px;color:var(--muted);margin-top:7px;font-weight:600}
+.upload-msg{margin-top:13px;font-size:13.5px;line-height:1.6;display:none}
+.upload-msg.on{display:block}
+.upload-msg .err{color:var(--red);font-weight:700}
+body.light .upload-msg .err{color:#be123c}
+.upload-msg .ok{color:var(--green);font-weight:700}
+body.light .upload-msg .ok{color:#047857}
+.source-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;
+  background:rgba(45,212,191,.16);border:1px solid rgba(45,212,191,.55);color:var(--teal);max-width:100%}
+body.light .source-badge{color:#0f766e}
+#previewIsland{display:none}
+#previewIsland.on{display:block}
+#previewIsland h2{margin:0;font-size:19px}
+#previewIsland .hint{color:var(--faint);font-size:13px;margin:6px 0 0;line-height:1.55}
+.sheet-card{border:1px solid var(--border);border-radius:18px;padding:16px;margin-top:14px;background:var(--glass2)}
+.sheet-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.sheet-top b{font-size:15px;word-break:break-word}
+.sheet-meta{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.6}
+.conf{font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;border:1px solid var(--border-soft)}
+.conf.high{background:rgba(52,211,153,.18);color:var(--green)}
+.conf.med{background:rgba(251,191,36,.18);color:var(--amber)}
+.conf.low{background:rgba(251,113,133,.18);color:var(--red)}
+body.light .conf.high{color:#047857}body.light .conf.med{color:#92400e}body.light .conf.low{color:#be123c}
+.sheet-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:12px}
+.sheet-controls label.f{flex:1 1 200px}
+.map-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.map-row{display:grid;grid-template-columns:minmax(150px,1fr) minmax(120px,.8fr) minmax(190px,1fr);gap:10px;align-items:center;
+  border:1px solid var(--border-soft);border-radius:14px;padding:9px 12px;background:rgba(255,255,255,.04)}
+body.light .map-row{background:rgba(255,255,255,.45)}
+.map-row.unmapped{border-color:rgba(251,191,36,.65);background:rgba(251,191,36,.08)}
+.map-col{font-weight:700;font-size:13.5px;word-break:break-word}
+.map-sample{font-size:12px;color:var(--faint);word-break:break-word}
+.map-row select{min-height:40px}
+.dq-line{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:12px}
+.dq-line .warn-t{color:var(--amber);font-weight:700}
+body.light .dq-line .warn-t{color:#92400e}
+.preview-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.na-note{color:var(--muted);font-size:14px;line-height:1.6;padding:12px 0}
+.na-note b{color:var(--ink)}
+@media (max-width:640px){
+  .map-row{grid-template-columns:1fr}
+  .dropzone{padding:20px 14px}
+}
+@media print{.aurora,nav.tabs,.head-actions,.filters,#uploadIsland,#previewIsland{display:none}body{background:#fff;color:#111}.island{box-shadow:none;border:1px solid #ccc;background:#fff}section.page{display:flex}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="island">
+    <div class="head-row">
+      <div>
+        <h1>Healthcare Insurance <span class="grad">Analytics</span></h1>
+        <p class="sub">Financial performance, claims, members, providers and risk — every KPI calculated live in your browser from the embedded data model (fact &amp; dimension tables), never hard-coded.</p>
+      </div>
+      <div class="head-actions">
+        <span class="badge" id="dataBadge">● Sample / demo data · Jan 2025 – Dec 2026</span>
+        <button class="btn primary" id="uploadJumpBtn" type="button">⬆ Upload data</button>
+        <button class="btn" id="themeBtn" type="button">☀ Light glass</button>
+        <button class="btn" id="exportBtn" type="button">⬇ Export CSV</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Dashboard pages"></nav>
+  </header>
+
+  <div class="island" id="uploadIsland">
+    <div class="upload-head">
+      <div>
+        <h2>Upload your healthcare insurance data</h2>
+        <p>Drop in <b>claims, members, policies, premiums/payments, providers</b> — or one combined file — as <b>CSV, Excel (.xlsx/.xls, all sheets) or JSON</b>. Multiple files at once are fine. Columns are auto-mapped from English or Arabic headers, then every KPI, chart, filter, alert and insight recalculates instantly from your data.</p>
+        <p><b>Private by design:</b> files are parsed entirely in your browser and are <b>not sent to any server</b>. Uploaded data lasts for this session only — reload the page and the sample data returns.</p>
+      </div>
+      <span class="source-badge" id="sourceBadge">Current source: Sample data</span>
+    </div>
+    <div class="dropzone" id="dropZone" role="button" tabindex="0" aria-label="Upload data files">
+      <div class="big">⬆ Drag &amp; drop your files here, or tap to browse</div>
+      <div class="small">CSV · Excel .xlsx / .xls (every sheet is read) · JSON — English or Arabic column headers both work<br>
+      e.g. <span class="mono">claim amount / قيمة المطالبة · paid amount / المبلغ المدفوع · premium / القسط · provider / المستشفى · status / الحالة</span></div>
+    </div>
+    <input type="file" id="fileInput" accept=".csv,.tsv,.txt,.xlsx,.xls,.json" multiple hidden>
+    <div class="upload-actions">
+      <span class="tpl-label">Download a template:</span>
+      <button class="btn small" type="button" data-template="claims">Claims CSV</button>
+      <button class="btn small" type="button" data-template="members">Members CSV</button>
+      <button class="btn small" type="button" data-template="policies">Policies / Premiums CSV</button>
+      <button class="btn small" type="button" data-template="providers">Providers CSV</button>
+      <span class="sep"></span>
+      <button class="btn small danger" type="button" id="resetSampleBtn" hidden>↺ Reset to sample data</button>
+    </div>
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-txt" id="progressTxt"></div>
+    </div>
+    <div class="upload-msg" id="uploadMsg" role="status"></div>
+  </div>
+
+  <div class="island" id="previewIsland" aria-live="polite"></div>
+
+  <div class="island">
+    <div class="filters" id="filters">
+      <h2>Global filters <button class="btn" id="clearBtn" type="button">Clear all filters</button></h2>
+    </div>
+    <p class="filter-note" id="filterNote"></p>
+  </div>
+
+  <main id="pages"></main>
+  <footer id="pageFooter">Sample dataset generated for demonstration: 5,200 members · 24 providers · 24 months. Premium KPIs respond to date, region, plan, age and gender filters; claim-type, status and provider filters scope the claims side (so MLR shows claims cost against the full premium base of the selected member segment). Upload your own CSV / Excel / JSON above and the whole dashboard recalculates from it instantly.</footer>
+</div>
+<script>
+"use strict";
+/* ============ Seeded RNG (deterministic sample data) ============ */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var rng=mulberry32(20261231);
+function ri(min,max){return Math.floor(rng()*(max-min+1))+min}
+function pickW(items){var tot=0,i;for(i=0;i<items.length;i++)tot+=items[i][1];var r=rng()*tot;for(i=0;i<items.length;i++){r-=items[i][1];if(r<=0)return items[i][0]}return items[items.length-1][0]}
+function lognorm(mu,sigma){var u=0,v=0;while(!u)u=rng();while(!v)v=rng();var z=Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);return Math.exp(mu+sigma*z)}
+
+/* ============ Dimensions ============ */
+var MONTH_NAMES=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var MONTHS=[];for(var y=2025;y<=2026;y++)for(var m=1;m<=12;m++)MONTHS.push({y:y,m:m,monthName:MONTH_NAMES[m-1],label:MONTH_NAMES[m-1]+" "+y});
+var REGIONS=[["Riyadh",30],["Makkah",26],["Eastern",20],["Qassim",12],["Asir",12]];
+var PLANS=[["Basic",34,215],["Standard",36,345],["Premium",20,590],["VIP",10,1040]];
+var PLAN_PREMIUM={Basic:215,Standard:345,Premium:590,VIP:1040};
+var TYPES=[["Outpatient",34,6.2,.75],["Pharmacy",22,5.2,.65],["Inpatient",10,9.3,.95],["Emergency",8,8.2,.9],["Chronic",10,6.0,.6],["Dental",7,6.4,.7],["Optical",4,5.9,.6],["Maternity",5,9.0,.8]];
+var DIAG=[["Diabetes","E11",14],["Hypertension","I10",13],["Respiratory infection","J06",12],["Musculoskeletal pain","M54",11],["Digestive disorders","K29",9],["Asthma","J45",7],["Heart disease","I25",7],["Dental disorders","K02",7],["Eye disorders","H52",5],["Pregnancy & delivery","O80",5],["Injury / fracture","S72",5],["Kidney disease","N18",5]];
+var PROC=[["Office visit","99213"],["Lab panel","80053"],["Imaging / MRI","70553"],["Surgery","27447"],["Emergency care","99285"],["Pharmacy dispense","J3490"],["Dental procedure","D2740"],["Optical exam","92014"],["Delivery","59400"],["Dialysis","90935"]];
+var DENIALS=[["Not covered by plan",26],["Missing documents",22],["Pre-authorization required",19],["Duplicate claim",12],["Coding error (ICD/CPT)",11],["Exceeded annual limit",10]];
+var PROVIDER_NAMES=["King Fahd Medical City","Saudi German Hospital","Dr. Sulaiman Al Habib","King Abdulaziz Hospital","Al Mouwasat Hospital","Specialized Medical Center","Al Rajhi Medical Complex","Care National Hospital","Al Hammadi Hospital","Dallah Hospital","King Khalid Hospital","Al Jazeera Medical","Green Crescent Clinic","Al Noor Specialist Hospital","Riyadh Care Hospital","Al Safa Medical Center","Ibn Sina Hospital","Al Amal Clinic","Tadawi Medical Group","Al Shifa Hospital","MedGulf Care Center","Al Rawdah Clinic","Saudi National Hospital","Al Zahra Medical Complex"];
+var providers=PROVIDER_NAMES.map(function(n,i){return{id:"PRV-"+(101+i),name:n,region:REGIONS[i%REGIONS.length][0],costFactor:.78+rng()*.62,denialBias:rng()*.09,speed:1.2+rng()*4.6}});
+var AGE_GROUPS=["0–17","18–34","35–49","50–64","65+"];
+function ageGroup(a){if(a==null||!isFinite(a))return "Unknown";return a<18?AGE_GROUPS[0]:a<35?AGE_GROUPS[1]:a<50?AGE_GROUPS[2]:a<65?AGE_GROUPS[3]:AGE_GROUPS[4]}
+
+/* ============ dim_member (5,200) ============ */
+var members=[];
+for(var i=0;i<5200;i++){
+  var age=Math.max(1,Math.min(88,Math.round(lognorm(3.62,.52))));
+  var join=rng()<.62?0:ri(1,22);
+  var cancelled=rng()<.085?ri(Math.max(join+2,3),23):-1;
+  var chronicP=age>55?.52:age>40?.34:age>25?.16:.06;
+  members.push({id:"MBR-"+(10001+i),age:age,gender:rng()<.52?"Male":"Female",
+    region:pickW(REGIONS),plan:pickW(PLANS.map(function(p){return[p[0],p[1]]})),
+    join:join,cancelled:cancelled,
+    diabetes:rng()<chronicP*.42,hypertension:rng()<chronicP*.5,asthma:rng()<.09,heart:rng()<chronicP*.3});
+}
+function memberActiveIn(mem,mo){return mem.join<=mo&&(mem.cancelled<0||mem.cancelled>=mo)}
+
+/* ============ fact_premiums (aggregated member-months) ============ */
+var premiumAgg={};
+members.forEach(function(mem){
+  for(var mo=mem.join;mo<24;mo++){
+    if(mem.cancelled>=0&&mo>mem.cancelled)break;
+    var key=[mo,mem.region,mem.plan,ageGroup(mem.age),mem.gender].join("|");
+    var rec=premiumAgg[key]||(premiumAgg[key]={month:mo,region:mem.region,plan:mem.plan,age:ageGroup(mem.age),gender:mem.gender,memberMonths:0,billed:0,collected:0});
+    var billed=PLAN_PREMIUM[mem.plan]*(1+ (mo>=12?.045:0));
+    rec.memberMonths++;rec.billed+=billed;rec.collected+=billed*(.935+rng()*.058);
+  }
+});
+var premiums=Object.keys(premiumAgg).map(function(k){return premiumAgg[k]});
+
+/* ============ fact_claims (~14k) ============ */
+var claims=[];var claimSeq=500001;
+var typeMap={};TYPES.forEach(function(t){typeMap[t[0]]=t});
+for(var mo=0;mo<24;mo++){
+  var seasonal=1+.13*Math.sin((mo%12)/12*2*Math.PI-.6);
+  var count=Math.round((430+mo*13)*seasonal*(0.96+rng()*.08));
+  for(var c=0;c<count;c++){
+    var mem=members[ri(0,members.length-1)];var guard=0;
+    while(!memberActiveIn(mem,mo)&&guard++<8)mem=members[ri(0,members.length-1)];
+    var prov=providers[Math.floor(Math.pow(rng(),1.25)*providers.length)];
+    var type=pickW(TYPES.map(function(t){return[t[0],t[1]]}));
+    var t=typeMap[type];
+    var claimed=Math.round(lognorm(t[2],t[3])*prov.costFactor*(mem.plan==="VIP"?1.22:mem.plan==="Basic"?.9:1));
+    var diag;
+    if(type==="Maternity")diag=DIAG[9];else if(type==="Dental")diag=DIAG[7];else if(type==="Optical")diag=DIAG[8];
+    else if(mem.diabetes&&rng()<.4)diag=DIAG[0];else if(mem.hypertension&&rng()<.35)diag=DIAG[1];
+    else diag=pickW(DIAG.map(function(d){return[d,d[2]]}));
+    var denialP=.048+prov.denialBias*.7+(type==="Dental"||type==="Optical"?.045:0);
+    var pendingP=mo>=22?.16:mo>=20?.09:.035;
+    var r=rng(),status;
+    if(r<denialP)status="Denied";else if(r<denialP+pendingP)status="Pending";
+    else if(r<denialP+pendingP+.07)status="Approved";else status="Paid";
+    var approvedAmt=(status==="Paid"||status==="Approved")?Math.round(claimed*(.76+rng()*.22)):0;
+    var settle=Math.max(1,Math.round(prov.speed+lognorm(.75,.6)+(status==="Denied"?4:0)));
+    claims.push({id:"CLM-"+(claimSeq++),month:mo,member:mem,provider:prov,type:type,status:status,
+      claimed:claimed,approved:approvedAmt,paid:status==="Paid"?approvedAmt:0,settle:settle,
+      diag:diag[0],icd:diag[1],proc:PROC[ri(0,PROC.length-1)],
+      denial:status==="Denied"?pickW(DENIALS):null,
+      los:type==="Inpatient"?Math.max(1,Math.round(lognorm(1.25,.65))):0,
+      flagged:(claimed>42000&&rng()<.5)||rng()<.008});
+  }
+}
+</script>
+<script>
+"use strict";
+/* ============ Formatting & helpers ============ */
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function fmtN(n){return Math.round(n).toLocaleString("en-US")}
+function fmtSAR(n){var a=Math.abs(n);if(a>=1e6)return "SAR "+(n/1e6).toFixed(2)+"M";if(a>=1e3)return "SAR "+(n/1e3).toFixed(1)+"K";return "SAR "+fmtN(n)}
+function fmtPct(n,d){return n.toFixed(d==null?1:d)+"%"}
+function sum(arr,f){var s=0;for(var i=0;i<arr.length;i++)s+=f(arr[i]);return s}
+function groupBy(arr,keyFn){var o={};arr.forEach(function(x){var k=keyFn(x);(o[k]=o[k]||[]).push(x)});return o}
+var COLORS=["#a78bfa","#2dd4bf","#60a5fa","#f472b6","#fbbf24","#34d399","#fb7185","#818cf8","#22d3ee","#e879f9"];
+
+/* ============ Filters (rebuilt from whatever data is loaded) ============ */
+var AVAIL={claims:true,premium:true,billed:true,paid:true,claimed:true,approvedAmt:true,memberMonths:true,
+  memberUniverse:true,memberId:true,providers:true,status:true,claimType:true,settlement:true,denialReason:true,
+  diagnosis:true,procedure:true,chronic:true,los:true,flagged:true,retention:true,plan:true,region:true,age:true,gender:true,dates:true};
+var DATA_SOURCE={kind:"sample",label:"Sample data",detail:"5,200 members · 24 providers · Jan 2025 – Dec 2026"};
+var FILTER_DEFS=[];var F={};
+function uniqSorted(arr){var seen={},out=[];arr.forEach(function(v){if(v!=null&&v!==""&&!seen[v]){seen[v]=1;out.push(v)}});return out}
+function buildFilters(keep){
+  var prev=keep?Object.assign({},F):{};
+  var years=uniqSorted(MONTHS.filter(function(x){return x.y>0}).map(function(x){return String(x.y)}));
+  var monthNames=uniqSorted(MONTHS.map(function(x){return x.monthName}));
+  var statuses=uniqSorted(claims.map(function(c){return c.status}));
+  ["Paid","Approved","Pending","Denied","Other"].forEach(function(x){});
+  statuses.sort(function(a,b){var order=["Paid","Approved","Pending","Denied","Other"];return order.indexOf(a)-order.indexOf(b)});
+  var ages=AGE_GROUPS.filter(function(a){return members.some(function(x){return ageGroup(x.age)===a})});
+  if(members.some(function(x){return ageGroup(x.age)==="Unknown"}))ages.push("Unknown");
+  var genders=uniqSorted(members.map(function(x){return x.gender}));
+  FILTER_DEFS=[
+   ["year","Year",["All years"].concat(years)],
+   ["month","Month",["All months"].concat(monthNames)],
+   ["region","Region",["All regions"].concat(REGIONS.map(function(r){return r[0]}))],
+   ["plan","Plan type",["All plans"].concat(PLANS.map(function(p){return p[0]}))],
+   ["type","Claim type",["All types"].concat(TYPES.map(function(t){return t[0]}))],
+   ["status","Claim status",["All statuses"].concat(statuses)],
+   ["provider","Provider",["All providers"].concat(providers.map(function(p){return p.name}))],
+   ["age","Age group",["All ages"].concat(ages.length?ages:AGE_GROUPS)],
+   ["gender","Gender",["All genders"].concat(genders.length?genders:["Male","Female"])]
+  ];
+  F={};
+  FILTER_DEFS.forEach(function(d){F[d[0]]=(prev[d[0]]&&d[2].indexOf(prev[d[0]])>=0)?prev[d[0]]:d[2][0]});
+  var host=$("filters");
+  host.querySelectorAll("label.f").forEach(function(el){el.remove()});
+  host.insertAdjacentHTML("beforeend",FILTER_DEFS.map(function(d){
+    return '<label class="f">'+d[1]+'<select id="f-'+d[0]+'" data-k="'+d[0]+'">'+
+      d[2].map(function(o){return '<option'+(o===F[d[0]]?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select></label>';
+  }).join(""));
+  host.querySelectorAll("select").forEach(function(sel){
+    sel.addEventListener("change",function(){F[sel.dataset.k]=sel.value;render()});
+  });
+}
+buildFilters(false);
+$("clearBtn").addEventListener("click",function(){
+  FILTER_DEFS.forEach(function(d){F[d[0]]=d[2][0];$("f-"+d[0]).value=d[2][0]});render();
+});
+function monthInDate(mo){var d=MONTHS[mo];if(!d)return false;
+  if(F.year!=="All years"&&String(d.y)!==F.year)return false;
+  if(F.month!=="All months"&&d.monthName!==F.month)return false;return true}
+function claimMatch(c,ignoreDate){
+  if(!ignoreDate&&!monthInDate(c.month))return false;
+  if(F.region!=="All regions"&&c.member.region!==F.region)return false;
+  if(F.plan!=="All plans"&&c.member.plan!==F.plan)return false;
+  if(F.type!=="All types"&&c.type!==F.type)return false;
+  if(F.status!=="All statuses"&&c.status!==F.status)return false;
+  if(F.provider!=="All providers"&&c.provider.name!==F.provider)return false;
+  if(F.age!=="All ages"&&ageGroup(c.member.age)!==F.age)return false;
+  if(F.gender!=="All genders"&&c.member.gender!==F.gender)return false;
+  return true}
+function premiumMatch(p,ignoreDate){
+  if(!ignoreDate&&!monthInDate(p.month))return false;
+  if(F.region!=="All regions"&&p.region!==F.region)return false;
+  if(F.plan!=="All plans"&&p.plan!==F.plan)return false;
+  if(F.age!=="All ages"&&p.age!==F.age)return false;
+  if(F.gender!=="All genders"&&p.gender!==F.gender)return false;
+  return true}
+function memberMatch(mem){
+  if(F.region!=="All regions"&&mem.region!==F.region)return false;
+  if(F.plan!=="All plans"&&mem.plan!==F.plan)return false;
+  if(F.age!=="All ages"&&ageGroup(mem.age)!==F.age)return false;
+  if(F.gender!=="All genders"&&mem.gender!==F.gender)return false;
+  return true}
+function selectedMonths(){var out=[];for(var i=0;i<MONTHS.length;i++)if(monthInDate(i))out.push(i);return out.length?out:[0]}
+
+/* ============ Metric engine (KPIs calculated, never hard-coded) ============ */
+function metrics(cl,pr,mems,months){
+  var paid=sum(cl,function(c){return c.paid}),claimed=sum(cl,function(c){return c.claimed});
+  var approvedAmt=sum(cl,function(c){return c.approved});
+  var premium=sum(pr,function(p){return p.collected}),billed=sum(pr,function(p){return p.billed});
+  var mm=sum(pr,function(p){return p.memberMonths});
+  var n=cl.length;
+  var cnt=function(s){return cl.filter(function(c){return c.status===s}).length};
+  var approved=cnt("Paid")+cnt("Approved"),denied=cnt("Denied"),pending=cnt("Pending"),paidCnt=cnt("Paid");
+  var settled=cl.filter(function(c){return (c.status==="Paid"||c.status==="Denied")&&c.settle!=null&&isFinite(c.settle)});
+  var settleKnown=cl.filter(function(c){return c.settle!=null&&isFinite(c.settle)});
+  var lastMo=months.length?months[months.length-1]:(MONTHS.length-1);
+  var active=mems.filter(function(x){return memberActiveIn(x,lastMo)&&!x.cancelledUnknown});
+  var newMem=mems.filter(function(x){return months.indexOf(x.join)>=0&&x.join>0});
+  var cancelled=mems.filter(function(x){return (x.cancelled>=0&&months.indexOf(x.cancelled)>=0)||x.cancelledUnknown});
+  var eligible=mems.filter(function(x){return x.join<=lastMo-12});
+  var renewed=eligible.filter(function(x){return memberActiveIn(x,lastMo)&&!x.cancelledUnknown});
+  var claimants={};cl.forEach(function(c){claimants[c.member.id]=1});
+  var claimantCount=Object.keys(claimants).length;
+  var inpatient=cl.filter(function(c){return c.type==="Inpatient"});
+  return{
+    premium:premium,billed:billed,paid:paid,claimed:claimed,approvedAmt:approvedAmt,
+    mlr:premium?paid/premium*100:0,
+    avgPremium:mm?premium/mm:0, pmpm:mm?paid/mm:0, profit:premium-paid,
+    collection:billed?premium/billed*100:0, memberMonths:mm,
+    claims:n,approved:approved,denied:denied,pending:pending,paidCnt:paidCnt,
+    approvalRate:n?approved/n*100:0, denialRate:n?denied/n*100:0,
+    avgClaim:n?claimed/n:0, avgApproved:approved?approvedAmt/approved:0,
+    approvedVsClaimed:claimed?approvedAmt/claimed*100:0,
+    settle:settleKnown.length?sum(settleKnown,function(c){return c.settle})/settleKnown.length:0,
+    sla:settled.length?settled.filter(function(c){return c.settle<=7}).length/settled.length*100:0,
+    members:mems.length,active:active.length,newMembers:newMem.length,
+    activePolicies:active.length,newPolicies:newMem.length,renewed:renewed.length,cancelled:cancelled.length,
+    retention:eligible.length?renewed.length/eligible.length*100:0,
+    churn:mems.length?cancelled.length/mems.length*100:0,
+    avgAge:(function(){var known=mems.filter(function(x){return x.age!=null&&isFinite(x.age)});return known.length?sum(known,function(x){return x.age})/known.length:0})(),
+    utilization:active.length?claimantCount/active.length*100:0,
+    per1000:active.length?n/active.length*1000:0,
+    claimantCount:claimantCount,
+    flagged:cl.filter(function(c){return c.flagged}).length,
+    emergencyShare:n?cl.filter(function(c){return c.type==="Emergency"}).length/n*100:0,
+    inpatientPer1000:active.length?inpatient.length/active.length*1000:0,
+    los:(function(){var k=inpatient.filter(function(c){return c.los!=null&&isFinite(c.los)});return k.length?sum(k,function(c){return c.los})/k.length:0})()
+  };
+}
+function monthlySeries(clAll,prAll){
+  var out=[];
+  for(var mo=0;mo<MONTHS.length;mo++){
+    var cl=clAll.filter(function(c){return c.month===mo});
+    var pr=prAll.filter(function(p){return p.month===mo});
+    var premium=sum(pr,function(p){return p.collected}),paid=sum(cl,function(c){return c.paid});
+    var n=cl.length,denied=cl.filter(function(c){return c.status==="Denied"}).length;
+    var appr=cl.filter(function(c){return c.status==="Paid"||c.status==="Approved"}).length;
+    out.push({mo:mo,label:MONTHS[mo].label,premium:premium,paid:paid,
+      claimed:sum(cl,function(c){return c.claimed}),claims:n,
+      mlr:premium?paid/premium*100:0,denialRate:n?denied/n*100:0,approvalRate:n?appr/n*100:0,
+      settle:(function(){var k=cl.filter(function(c){return c.settle!=null&&isFinite(c.settle)});return k.length?sum(k,function(c){return c.settle})/k.length:0})(),
+      avgClaim:n?sum(cl,function(c){return c.claimed})/n:0,
+      profit:premium-paid,pmpm:0});
+    var mm=sum(pr,function(p){return p.memberMonths});out[mo].pmpm=mm?paid/mm:0;
+    out[mo].avgPremium=mm?premium/mm:0;
+  }
+  return out;
+}
+
+/* ============ Chart builders (inline SVG / glass bars) ============ */
+function sparkline(series,color){
+  var vals=series.filter(function(v){return isFinite(v)});
+  if(vals.length<2)return "";
+  var min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),rg=(max-min)||1;
+  var pts=vals.map(function(v,i){return (i/(vals.length-1)*86+2).toFixed(1)+","+(30-(v-min)/rg*26).toFixed(1)}).join(" ");
+  return '<svg class="spark" width="90" height="34" viewBox="0 0 90 34" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+function deltaChip(cur,prev,invert){
+  if(!prev||!isFinite(prev))return '<span class="chip">—</span>';
+  var d=(cur-prev)/Math.abs(prev)*100;
+  var good=invert?d<0:d>0;
+  return '<span class="chip '+(Math.abs(d)<.05?"":good?"up":"down")+'">'+(d>0?"▲ ":d<0?"▼ ":"")+Math.abs(d).toFixed(1)+'%</span>';
+}
+function kpiCard(lbl,value,seriesKey,series,months,fmt,invert,color){
+  var last=months[months.length-1];
+  var cur=series[last]?series[last][seriesKey]:0;
+  var mom=last>0?series[last-1][seriesKey]:0;
+  var yoy=last>=12?series[last-12][seriesKey]:0;
+  var sparkVals=months.map(function(mo){return series[mo][seriesKey]});
+  return '<div class="island kpi"><div class="lbl">'+lbl+'</div><div class="val">'+value+'</div>'+
+    '<div class="meta"><div class="deltas"><span>MoM '+deltaChip(cur,mom,invert)+'</span><span>YoY '+deltaChip(cur,yoy,invert)+'</span></div>'+
+    sparkline(sparkVals,color||"#2dd4bf")+'</div></div>';
+}
+function plainKpi(lbl,value,sub){
+  return '<div class="island kpi"><div class="lbl">'+lbl+'</div><div class="val">'+value+'</div>'+
+    '<div class="deltas"><span>'+sub+'</span></div></div>';
+}
+function naKpi(lbl,reason){return plainKpi(lbl,"—","Not available in uploaded data — "+reason)}
+function kpiOrNA(lbl,avail,reason,html){return avail?html:naKpi(lbl,reason)}
+function naPanel(reason){return '<p class="na-note"><b>— Not available in uploaded data.</b> '+reason+"</p>"}
+function barChart(rows,fmt){
+  if(!rows.length)return '<p class="empty">No data for the current filters.</p>';
+  var max=Math.max.apply(null,rows.map(function(r){return r[1]}))||1;
+  return '<div class="bars">'+rows.map(function(r,i){
+    return '<div class="bar-row" title="'+esc(r[0])+': '+fmt(r[1])+'"><span class="name">'+esc(r[0])+'</span>'+
+      '<span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.max(2,r[1]/max*100)+'%;background:linear-gradient(90deg,'+COLORS[i%COLORS.length]+',#2dd4bf)"></span></span>'+
+      '<span class="amt">'+fmt(r[1])+'</span></div>';
+  }).join("")+'</div>';
+}
+function donut(rows,fmt){
+  var total=sum(rows,function(r){return r[1]});
+  if(!total)return '<p class="empty">No data for the current filters.</p>';
+  var R=62,C=2*Math.PI*R,off=0,segs="";
+  rows.forEach(function(r,i){
+    var frac=r[1]/total;
+    segs+='<circle cx="80" cy="80" r="'+R+'" fill="none" stroke="'+COLORS[i%COLORS.length]+'" stroke-width="26" '+
+      'stroke-dasharray="'+(frac*C-2)+' '+C+'" stroke-dashoffset="'+(-off*C)+'" transform="rotate(-90 80 80)"><title>'+esc(r[0])+': '+fmt(r[1])+' ('+fmtPct(frac*100)+')</title></circle>';
+    off+=frac;
+  });
+  return '<div class="donut-wrap"><svg width="160" height="160" viewBox="0 0 160 160" role="img">'+segs+
+    '<text x="80" y="76" text-anchor="middle" fill="currentColor" font-size="19" font-weight="800">'+fmt(total)+'</text>'+
+    '<text x="80" y="96" text-anchor="middle" fill="currentColor" opacity=".65" font-size="11">total</text></svg>'+
+    '<div class="legend">'+rows.map(function(r,i){
+      return '<span><i style="background:'+COLORS[i%COLORS.length]+'"></i>'+esc(r[0])+' · <b>'+fmt(r[1])+'</b> ('+fmtPct(r[1]/total*100)+')</span>';
+    }).join("")+'</div></div>';
+}
+function lineChart(series,months){
+  var pts=months.map(function(mo){return series[mo]});
+  if(pts.length<2)return '<p class="empty">Select a wider date range to see the monthly trend.</p>';
+  var W=760,H=290,padL=58,padR=52,padT=16,padB=38;
+  var maxMoney=Math.max.apply(null,pts.map(function(p){return Math.max(p.premium,p.paid)}))*1.12||1;
+  var maxMlr=Math.max(100,Math.max.apply(null,pts.map(function(p){return p.mlr}))*1.15);
+  function X(i){return padL+i/(pts.length-1)*(W-padL-padR)}
+  function YM(v){return padT+(1-v/maxMoney)*(H-padT-padB)}
+  function YR(v){return padT+(1-v/maxMlr)*(H-padT-padB)}
+  function line(key,Y,color,dash){
+    return '<polyline points="'+pts.map(function(p,i){return X(i).toFixed(1)+","+Y(p[key]).toFixed(1)}).join(" ")+
+      '" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"'+(dash?' stroke-dasharray="7 5"':"")+'/>';
+  }
+  function dots(key,Y,color,fmt){
+    return pts.map(function(p,i){return '<circle cx="'+X(i)+'" cy="'+Y(p[key])+'" r="4" fill="'+color+'"><title>'+p.label+" · "+fmt(p[key])+'</title></circle>'}).join("");
+  }
+  var grid="";
+  for(var g=0;g<=4;g++){var v=maxMoney*g/4,yy=YM(v);
+    grid+='<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+yy+'" y2="'+yy+'" stroke="currentColor" opacity=".14"/>'+
+      '<text x="'+(padL-8)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="currentColor" opacity=".65">'+fmtSAR(v).replace("SAR ","")+'</text>'+
+      '<text x="'+(W-padR+8)+'" y="'+(yy+4)+'" font-size="11" fill="#f472b6">'+Math.round(maxMlr*g/4)+'%</text>';}
+  var xlabels=pts.map(function(p,i){
+    if(pts.length>12&&i%2)return "";
+    return '<text x="'+X(i)+'" y="'+(H-12)+'" text-anchor="middle" font-size="10.5" fill="currentColor" opacity=".65">'+p.label.replace(" 20"," ’")+'</text>';
+  }).join("");
+  var area='<polygon points="'+X(0)+","+YM(0)+" "+pts.map(function(p,i){return X(i).toFixed(1)+","+YM(p.premium).toFixed(1)}).join(" ")+" "+X(pts.length-1)+","+YM(0)+'" fill="#a78bfa" opacity=".18"/>';
+  return '<svg viewBox="0 0 '+W+" "+H+'" width="100%" role="img" aria-label="Premium versus claims paid and medical loss ratio by month">'+
+    grid+area+line("premium",YM,"#a78bfa")+line("paid",YM,"#2dd4bf")+line("mlr",YR,"#f472b6",true)+
+    dots("premium",YM,"#a78bfa",fmtSAR)+dots("paid",YM,"#2dd4bf",fmtSAR)+dots("mlr",YR,"#f472b6",function(v){return fmtPct(v)})+xlabels+'</svg>'+
+    '<div class="legend"><span><i style="background:#a78bfa"></i>Premium revenue</span><span><i style="background:#2dd4bf"></i>Claims paid</span><span><i style="background:#f472b6"></i>Medical Loss Ratio (right axis)</span></div>';
+}
+function heatmap(rowKeys,colKeys,valueFn,fmt){
+  var max=0;rowKeys.forEach(function(r){colKeys.forEach(function(c){max=Math.max(max,valueFn(r,c))})});
+  var head='<tr><th></th>'+colKeys.map(function(c){return "<th>"+esc(c)+"</th>"}).join("")+"</tr>";
+  var body=rowKeys.map(function(r){
+    return '<tr><td class="rowh">'+esc(r)+"</td>"+colKeys.map(function(c){
+      var v=valueFn(r,c),a=max?.12+.78*(v/max):.12;
+      return '<td title="'+esc(r)+" × "+esc(c)+": "+fmt(v)+'" style="background:rgba(124,58,237,'+a.toFixed(2)+')">'+fmt(v)+"</td>";
+    }).join("")+"</tr>";
+  }).join("");
+  return '<table class="heat">'+head+body+"</table>";
+}
+function panel(title,hint,inner){return '<div class="island panel"><h3>'+title+'</h3><p class="hint">'+hint+'</p>'+inner+"</div>"}
+function sortedRows(obj,fn,limit){
+  var rows=Object.keys(obj).map(function(k){return[k,fn(obj[k])]});
+  rows.sort(function(a,b){return b[1]-a[1]});
+  return limit?rows.slice(0,limit):rows;
+}
+</script>
+<script>
+"use strict";
+/* ============ Tabs ============ */
+var TABS=[["overview","Executive Overview"],["claims","Claims Analysis"],["members","Members & Policies"],
+ ["providers","Providers / Hospitals"],["financial","Financial Performance"],["risk","Risk, Fraud & High-Cost"]];
+var activeTab="overview";
+$("tabs").innerHTML=TABS.map(function(t){
+  return '<button type="button" class="tab'+(t[0]===activeTab?" active":"")+'" data-tab="'+t[0]+'">'+t[1]+"</button>";
+}).join("");
+$("pages").innerHTML=TABS.map(function(t){return '<section class="page'+(t[0]===activeTab?" active":"")+'" id="page-'+t[0]+'"></section>'}).join("");
+$("tabs").addEventListener("click",function(e){
+  var b=e.target.closest("[data-tab]");if(!b)return;
+  activeTab=b.dataset.tab;
+  document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("active",x.dataset.tab===activeTab)});
+  document.querySelectorAll(".page").forEach(function(x){x.classList.toggle("active",x.id==="page-"+activeTab)});
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+$("themeBtn").addEventListener("click",function(){
+  var light=document.body.classList.toggle("light");
+  $("themeBtn").textContent=light?"🌙 Dark glass":"☀ Light glass";
+});
+
+/* ============ Provider aggregates ============ */
+function providerRows(cl){
+  var by=groupBy(cl,function(c){return c.provider.name});
+  return Object.keys(by).map(function(name){
+    var rows=by[name],prov=rows[0].provider;
+    var denied=rows.filter(function(c){return c.status==="Denied"}).length;
+    return{name:name,region:prov.region,claims:rows.length,
+      paid:sum(rows,function(c){return c.paid}),claimed:sum(rows,function(c){return c.claimed}),
+      avgCost:rows.length?sum(rows,function(c){return c.claimed})/rows.length:0,
+      denialRate:rows.length?denied/rows.length*100:0,
+      settle:(function(){var k=rows.filter(function(c){return c.settle!=null&&isFinite(c.settle)});return k.length?sum(k,function(c){return c.settle})/k.length:0})()};
+  });
+}
+var provSort="paid",provSearch="";
+function providerTable(cl,networkAvg){
+  var rows=providerRows(cl).filter(function(r){return r.name.toLowerCase().indexOf(provSearch.toLowerCase())>=0});
+  rows.sort(function(a,b){return b[provSort]-a[provSort]});
+  if(!rows.length)return '<p class="empty">No providers match.</p>';
+  return '<table><thead><tr><th># Provider</th><th class="hide-m">Region</th><th>Claims</th><th>Paid</th><th>Avg claim</th><th>Denial</th><th>Settle</th><th class="hide-m">vs network</th></tr></thead><tbody>'+
+   rows.map(function(r,i){
+     var ratio=networkAvg?r.avgCost/networkAvg:1;
+     var cls=ratio>=1.3?"bad":ratio>=1.12?"warn":"good";
+     return "<tr><td><b>"+(i+1)+".</b> "+esc(r.name)+'</td><td class="hide-m">'+esc(r.region)+"</td><td>"+fmtN(r.claims)+"</td><td>"+(AVAIL.paid?fmtSAR(r.paid):"—")+
+      "</td><td>"+(AVAIL.claimed?fmtSAR(r.avgCost):"—")+'</td><td>'+(AVAIL.status?'<span class="pill '+(r.denialRate>12?"bad":r.denialRate>9?"warn":"good")+'">'+fmtPct(r.denialRate)+"</span>":"—")+"</td><td>"+
+      (AVAIL.settlement?r.settle.toFixed(1)+"d":"—")+'</td><td class="hide-m">'+(AVAIL.claimed?'<span class="pill '+cls+'">'+(ratio>=1?"+":"")+fmtPct((ratio-1)*100,0)+"</span>":"—")+"</td></tr>";
+   }).join("")+"</tbody></table>";
+}
+
+/* ============ Alerts & insights ============ */
+function alertsHtml(M,cl){
+  var provs=providerRows(cl);
+  var networkAvg=cl.length?M.claimed/cl.length:0;
+  var hot=provs.filter(function(p){return p.claims>=30&&p.avgCost>networkAvg*1.3})
+    .sort(function(a,b){return b.avgCost-a.avgCost})[0];
+  function card(level,title,body){return '<div class="alert '+level+'"><b>'+title+"</b><span>"+body+"</span></div>"}
+  var out="";
+  out+=!(AVAIL.premium&&AVAIL.paid)?card("amber","— Medical Loss Ratio not available","Upload premium revenue and paid claim amounts to calculate MLR.")
+    :M.mlr>85?card("red","🔴 Medical Loss Ratio "+fmtPct(M.mlr),"Above the 85% threshold — claims paid are consuming too much of premium revenue.")
+    :M.mlr>78?card("amber","🟠 Medical Loss Ratio "+fmtPct(M.mlr),"Approaching the 85% ceiling. Watch inpatient and emergency cost growth.")
+    :card("ok","🟢 Medical Loss Ratio "+fmtPct(M.mlr),"Within the healthy band (below 85%).");
+  out+=!AVAIL.status?card("amber","— Denial rate not available","No claim status column was found in the uploaded data.")
+    :M.denialRate>10?card("red","🔴 Denial rate "+fmtPct(M.denialRate),"Above the 10% threshold — review denial reasons and pre-authorization flow.")
+    :card("ok","🟢 Denial rate "+fmtPct(M.denialRate),"At or below the 10% threshold.");
+  out+=!AVAIL.settlement?card("amber","— Settlement time not available","Upload settlement days, or submission + settlement dates, to measure turnaround.")
+    :M.settle>7?card("amber","🟠 Settlement time "+M.settle.toFixed(1)+" days","Above the 7-day SLA target. Slow providers are flagged in the Providers tab.")
+    :card("ok","🟢 Settlement time "+M.settle.toFixed(1)+" days","Within the 7-day SLA target ("+fmtPct(M.sla,0)+" settled in SLA).");
+  out+=!AVAIL.claimed?card("amber","— Provider cost comparison not available","No claimed amount column was found in the uploaded data.")
+    :hot?card("amber","🟠 High-cost provider: "+esc(hot.name),"Average claim "+fmtSAR(hot.avgCost)+" is "+fmtPct((hot.avgCost/networkAvg-1)*100,0)+" above the network average of "+fmtSAR(networkAvg)+".")
+    :card("ok","🟢 Provider costs in line","No provider with 30+ claims averages 30%+ above the network claim cost.");
+  return '<div class="alerts">'+out+"</div>";
+}
+function insightsHtml(M,cl,mems){
+  var byType=sortedRows(groupBy(cl,function(c){return c.type}),function(r){return sum(r,function(c){return c.paid})});
+  var byDiag=sortedRows(groupBy(cl,function(c){return c.diag}),function(r){return r.length});
+  var byRegion=sortedRows(groupBy(cl,function(c){return c.member.region}),function(r){return sum(r,function(c){return c.paid})});
+  var denialTop=sortedRows(groupBy(cl.filter(function(c){return c.denial}),function(c){return c.denial}),function(r){return r.length})[0];
+  var chronic=mems.filter(function(x){return x.diabetes||x.hypertension||x.asthma||x.heart}).length;
+  var items=[];
+  if(AVAIL.premium&&AVAIL.paid)items.push("<b>Loss ratio:</b> MLR is <b>"+fmtPct(M.mlr)+"</b> — "+fmtSAR(M.paid)+" paid against "+fmtSAR(M.premium)+" collected premium, leaving a gross "+(M.profit>=0?"surplus":"deficit")+" of <b>"+fmtSAR(Math.abs(M.profit))+"</b> before admin costs.");
+  if(AVAIL.paid&&byType[0])items.push("<b>Cost driver:</b> "+esc(byType[0][0])+" claims account for <b>"+fmtPct(M.paid?byType[0][1]/M.paid*100:0)+"</b> of all paid amount ("+fmtSAR(byType[0][1])+"), ahead of "+(byType[1]?esc(byType[1][0]):"—")+".");
+  if(AVAIL.diagnosis&&byDiag[0])items.push("<b>Top diagnosis:</b> "+esc(byDiag[0][0])+" with <b>"+fmtN(byDiag[0][1])+" claims</b>"+(AVAIL.chronic?"; "+fmtPct(mems.length?chronic/mems.length*100:0)+" of members carry at least one chronic condition flag (diabetes, hypertension, asthma or heart disease)":"")+".");
+  if(AVAIL.status&&denialTop)items.push("<b>Denials:</b> "+fmtPct(M.denialRate)+" of claims are denied; the leading reason is “"+esc(denialTop[0])+"” ("+fmtN(denialTop[1])+" claims)."+(AVAIL.settlement?" Average settlement is "+M.settle.toFixed(1)+" days with "+fmtPct(M.sla,0)+" inside the 7-day SLA.":""));
+  if(AVAIL.paid&&byRegion[0])items.push("<b>Geography"+(AVAIL.memberUniverse?" &amp; utilization":"")+":</b> "+esc(byRegion[0][0])+" drives the highest paid amount ("+fmtSAR(byRegion[0][1])+")."+(AVAIL.memberUniverse?" Overall <b>"+fmtPct(M.utilization)+"</b> of active members claimed at least once — "+fmtN(M.per1000)+" claims per 1,000 members"+(AVAIL.memberMonths?", PMPM cost "+fmtSAR(M.pmpm):"")+".":""));
+  if(!items.length)return naPanel("Insights need claim amounts, premium, status or diagnosis fields — upload a richer file and they will appear here.");
+  return '<ol class="insights">'+items.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ol>";
+}
+
+/* ============ Page renders ============ */
+function render(){
+  var months=selectedMonths();
+  var cl=claims.filter(function(c){return claimMatch(c,false)});
+  var clNoDate=claims.filter(function(c){return claimMatch(c,true)});
+  var pr=premiums.filter(function(p){return premiumMatch(p,false)});
+  var prNoDate=premiums.filter(function(p){return premiumMatch(p,true)});
+  var mems=members.filter(memberMatch);
+  var M=metrics(cl,pr,mems,months);
+  var series=monthlySeries(clNoDate,prNoDate);
+  var activeFilters=FILTER_DEFS.filter(function(d){return F[d[0]]!==d[2][0]})
+    .map(function(d){return d[1]+": "+F[d[0]]});
+  $("filterNote").textContent=DATA_SOURCE.label+" · Showing "+fmtN(cl.length)+" claims · "+fmtN(mems.length)+" members · "+
+    months.length+" month(s)"+(activeFilters.length?" · Filters: "+activeFilters.join(" · "):" · No filters applied")+
+    ". KPI deltas compare the last selected month with the previous month (MoM) and the same month last year (YoY).";
+  var networkAvg=cl.length?M.claimed/cl.length:0;
+
+  /* ---- Executive Overview ---- */
+  $("page-overview").innerHTML=
+    '<div class="kpis">'+
+      kpiOrNA("Premium revenue",AVAIL.premium,"no premium amount in the uploaded data",kpiCard("Premium revenue",fmtSAR(M.premium),"premium",series,months,fmtSAR,false,"#a78bfa"))+
+      kpiOrNA("Claims paid",AVAIL.paid,"no paid amount (or Paid status) in the uploaded data",kpiCard("Claims paid",fmtSAR(M.paid),"paid",series,months,fmtSAR,true,"#2dd4bf"))+
+      kpiOrNA("Medical Loss Ratio",AVAIL.premium&&AVAIL.paid,"needs both premium revenue and paid amounts",kpiCard("Medical Loss Ratio",fmtPct(M.mlr),"mlr",series,months,fmtPct,true,"#f472b6"))+
+      kpiOrNA("Gross profit / loss",AVAIL.premium&&AVAIL.paid,"needs both premium revenue and paid amounts",kpiCard("Gross profit / loss",fmtSAR(M.profit),"profit",series,months,fmtSAR,false,"#34d399"))+
+      kpiOrNA("Total claims",AVAIL.claims,"no claim rows in the uploaded data",kpiCard("Total claims",fmtN(M.claims),"claims",series,months,fmtN,false,"#60a5fa"))+
+      kpiOrNA("Denial rate",AVAIL.status,"no claim status column in the uploaded data",kpiCard("Denial rate",fmtPct(M.denialRate),"denialRate",series,months,fmtPct,true,"#fb7185"))+
+      (AVAIL.memberUniverse?plainKpi("Active members",fmtN(M.active),fmtN(M.newMembers)+" new in period"+(AVAIL.retention?" · retention "+fmtPct(M.retention):""))
+        :AVAIL.claims?plainKpi("Members in claims",fmtN(M.members),"distinct members appearing in uploaded claims — full membership was not in the file")
+        :naKpi("Active members","no member or policy rows in the uploaded data"))+
+      kpiOrNA("Cost PMPM",AVAIL.paid&&AVAIL.memberMonths,"needs paid amounts plus member-months (members/policies with dates, or a member count)",plainKpi("Cost PMPM",fmtSAR(M.pmpm),"per member per month · avg premium "+fmtSAR(M.avgPremium)))+
+    "</div>"+
+    alertsHtml(M,cl)+
+    '<div class="grid2">'+
+      panel("Premium vs. claims paid vs. MLR","Monthly trend for the selected segment. Hover any point for exact values.",
+        (AVAIL.premium&&AVAIL.paid)?lineChart(series,months)
+        :AVAIL.paid?barChart(months.map(function(mo){return[MONTHS[mo].label,series[mo].paid]}),fmtSAR)
+        :AVAIL.premium?barChart(months.map(function(mo){return[MONTHS[mo].label,series[mo].premium]}),fmtSAR)
+        :naPanel("Upload premium and/or paid claim amounts with dates to see the monthly trend."))+
+      panel("Key findings","Top 5 insights calculated from the currently filtered data.",insightsHtml(M,cl,mems))+
+    "</div>"+
+    '<div class="grid3">'+
+      panel("Claims by status","Submitted claims split by outcome.",AVAIL.status?donut(sortedRows(groupBy(cl,function(c){return c.status}),function(r){return r.length}),fmtN):naPanel("No claim status column was found in the uploaded data."))+
+      panel(AVAIL.paid?"Paid amount by claim type":"Claims by claim type","Where the money goes, by benefit category.",AVAIL.claimType?barChart(sortedRows(groupBy(cl,function(c){return c.type}),function(r){return AVAIL.paid?sum(r,function(c){return c.paid}):r.length}),AVAIL.paid?fmtSAR:fmtN):naPanel("No claim type column was found in the uploaded data."))+
+      panel(AVAIL.paid?"Paid amount by region":"Claims by region","Claims cost concentration by member region.",AVAIL.region?barChart(sortedRows(groupBy(cl,function(c){return c.member.region}),function(r){return AVAIL.paid?sum(r,function(c){return c.paid}):r.length}),AVAIL.paid?fmtSAR:fmtN):naPanel("No region/city column was found in the uploaded data."))+
+    "</div>";
+
+  /* ---- Claims Analysis ---- */
+  var topClaims=cl.slice().sort(function(a,b){return b.claimed-a.claimed}).slice(0,10);
+  $("page-claims").innerHTML=
+    '<div class="kpis">'+
+      kpiOrNA("Claims submitted",AVAIL.claims,"no claim rows in the uploaded data",kpiCard("Claims submitted",fmtN(M.claims),"claims",series,months,fmtN,false,"#60a5fa"))+
+      kpiOrNA("Approved (incl. paid)",AVAIL.status,"no claim status column in the uploaded data",plainKpi("Approved (incl. paid)",fmtN(M.approved),"approval rate "+fmtPct(M.approvalRate)))+
+      kpiOrNA("Denied",AVAIL.status,"no claim status column in the uploaded data",plainKpi("Denied",fmtN(M.denied),"denial rate "+fmtPct(M.denialRate)))+
+      kpiOrNA("Pending",AVAIL.status,"no claim status column in the uploaded data",plainKpi("Pending",fmtN(M.pending),fmtPct(M.claims?M.pending/M.claims*100:0)+" of submitted"))+
+      kpiOrNA("Average claim amount",AVAIL.claimed,"no claimed amount column in the uploaded data",kpiCard("Average claim amount",fmtSAR(M.avgClaim),"avgClaim",series,months,fmtSAR,true,"#fbbf24"))+
+      kpiOrNA("Avg approved amount",AVAIL.approvedAmt,"no approved amount column in the uploaded data",plainKpi("Avg approved amount",fmtSAR(M.avgApproved),AVAIL.claimed?"approved = "+fmtPct(M.approvedVsClaimed)+" of claimed value":"per approved claim"))+
+      kpiOrNA("Avg settlement time",AVAIL.settlement,"upload settlement days, or submission + settlement dates",kpiCard("Avg settlement time",M.settle.toFixed(1)+" days","settle",series,months,null,true,"#2dd4bf"))+
+      kpiOrNA("Settled within SLA",AVAIL.settlement&&AVAIL.status,"needs settlement timing and claim status",plainKpi("Settled within SLA",fmtPct(M.sla),"paid/denied closed in ≤ 7 days"))+
+    "</div>"+
+    '<div class="grid2">'+
+      panel("Claim funnel","Submitted → approved → paid conversion.",
+        !AVAIL.claims?naPanel("No claim rows in the uploaded data.")
+        :!AVAIL.status?naPanel("The funnel needs a claim status column (Paid / Approved / Pending / Denied — Arabic equivalents work too). Submitted claims: <b>"+fmtN(M.claims)+"</b>.")
+        :'<div class="funnel">'+
+        [["Submitted",M.claims,"linear-gradient(90deg,#7c3aed,#a78bfa)"],["Approved",M.approved,"linear-gradient(90deg,#2563eb,#60a5fa)"],["Paid",M.paidCnt,"linear-gradient(90deg,#0d9488,#2dd4bf)"]]
+        .map(function(s){var w=M.claims?Math.max(26,s[1]/M.claims*100):26;
+          return '<div class="step" style="width:'+w+'%;background:'+s[2]+'"><span>'+s[0]+"</span><span>"+fmtN(s[1])+" ("+fmtPct(M.claims?s[1]/M.claims*100:0)+")</span></div>"}).join("")+
+        "</div>")+
+      panel("Denial reasons","Why claims get rejected — fix the top reason first.",
+        AVAIL.denialReason?barChart(sortedRows(groupBy(cl.filter(function(c){return c.denial}),function(c){return c.denial}),function(r){return r.length}),fmtN)
+        :naPanel("No denial reason column (سبب الرفض) was found in the uploaded data."))+
+    "</div>"+
+    '<div class="grid2">'+
+      panel("Claims by diagnosis (ICD-10)","Claim volume by diagnosis chapter.",AVAIL.diagnosis?barChart(sortedRows(groupBy(cl,function(c){return c.diag+(c.icd?" ("+c.icd+")":"")}),function(r){return r.length},10),fmtN):naPanel("No diagnosis / ICD-10 column was found in the uploaded data."))+
+      panel("Claims by procedure (CPT)","Claim volume by procedure code.",AVAIL.procedure?barChart(sortedRows(groupBy(cl,function(c){return c.proc[0]+(c.proc[1]?" ("+c.proc[1]+")":"")}),function(r){return r.length},10),fmtN):naPanel("No procedure / CPT column was found in the uploaded data."))+
+    "</div>"+
+    '<div class="grid2">'+
+      panel("Claims cost heatmap — Region × Claim type","Paid amount (SAR). Darker = more expensive.",
+        (AVAIL.paid&&AVAIL.region&&AVAIL.claimType)?heatmap(REGIONS.map(function(r){return r[0]}),TYPES.map(function(t){return t[0]}),
+        function(r,t){return sum(cl.filter(function(c){return c.member.region===r&&c.type===t}),function(c){return c.paid})},
+        function(v){return v>=1e6?(v/1e6).toFixed(1)+"M":Math.round(v/1e3)+"K"})
+        :naPanel("Needs paid amount, region and claim type columns in the uploaded data."))+
+      panel("Claim volume heatmap — Age group × Diagnosis","Number of claims. Darker = higher volume.",
+        (AVAIL.age&&AVAIL.diagnosis)?heatmap(AGE_GROUPS.concat(members.some(function(x){return ageGroup(x.age)==="Unknown"})?["Unknown"]:[]),
+        sortedRows(groupBy(cl,function(c){return c.diag}),function(r){return r.length},6).map(function(r){return r[0]}),
+        function(a,d){return cl.filter(function(c){return ageGroup(c.member.age)===a&&c.diag===d}).length},
+        function(v){return fmtN(v)})
+        :naPanel("Needs member age and diagnosis columns in the uploaded data."))+
+    "</div>"+
+    panel("Top 10 most expensive claims","Largest claimed amounts in the filtered set — audit these first.",
+      !cl.length?naPanel("No claim rows in the uploaded data for the current filters.")
+      :'<table><thead><tr><th>Claim</th><th class="hide-m">Member</th><th>Type</th><th class="hide-m">Diagnosis</th><th>Provider</th><th>Claimed</th><th>Paid</th><th>Status</th></tr></thead><tbody>'+
+      topClaims.map(function(c){return "<tr><td class='mono'>"+esc(c.id)+'</td><td class="hide-m mono">'+esc(c.member.id)+"</td><td>"+esc(c.type)+
+        '</td><td class="hide-m">'+esc(c.diag)+(c.icd?" ("+esc(c.icd)+")":"")+"</td><td>"+esc(c.provider.name)+"</td><td>"+(AVAIL.claimed?fmtSAR(c.claimed):"—")+"</td><td>"+(AVAIL.paid?fmtSAR(c.paid):"—")+
+        '</td><td><span class="pill '+(c.status==="Paid"?"good":c.status==="Denied"?"bad":"warn")+'">'+esc(c.status)+"</span></td></tr>"}).join("")+
+      "</tbody></table>");
+
+  /* ---- Members & Policies ---- */
+  $("page-members").innerHTML=
+    '<div class="kpis">'+
+      plainKpi(AVAIL.memberUniverse?"Total members":"Members in uploaded data",fmtN(M.members),AVAIL.memberUniverse?"in selected segment":"distinct members appearing in the uploaded rows")+
+      kpiOrNA("Active members",AVAIL.memberUniverse,"upload a members or policies file to know who is active",plainKpi("Active members",fmtN(M.active),"active at end of period"))+
+      kpiOrNA("New members",AVAIL.memberUniverse&&AVAIL.dates,"needs join / policy start dates",plainKpi("New members",fmtN(M.newMembers),"joined during selected period"))+
+      kpiOrNA("Active policies",AVAIL.memberUniverse,"upload a policies file (or members with plan)",plainKpi("Active policies",fmtN(M.activePolicies),"one policy per active member"))+
+      kpiOrNA("Renewed policies",AVAIL.retention,"needs policy start/end dates or renewal status",plainKpi("Renewed policies",fmtN(M.renewed),"retention rate "+fmtPct(M.retention)))+
+      kpiOrNA("Cancelled policies",AVAIL.retention,"needs policy end dates or cancelled status",plainKpi("Cancelled policies",fmtN(M.cancelled),"churn rate "+fmtPct(M.churn)))+
+      kpiOrNA("Average member age",AVAIL.age,"no age or date-of-birth column in the uploaded data",plainKpi("Average member age",M.avgAge.toFixed(1)+" yrs","across selected segment"))+
+      kpiOrNA("Claim utilization",AVAIL.memberUniverse&&AVAIL.claims,"needs both a members/policies file and claims",plainKpi("Claim utilization",fmtPct(M.utilization),fmtN(M.claimantCount)+" members claimed · "+fmtN(M.per1000)+" claims / 1,000"))+
+    "</div>"+
+    '<div class="grid3">'+
+      panel("Members by plan","Plan mix drives premium and expected cost.",AVAIL.plan?donut(PLANS.map(function(p){return[p[0],mems.filter(function(x){return x.plan===p[0]}).length]}).filter(function(r){return r[1]>0}),fmtN):naPanel("No plan column (الخطة) was found in the uploaded data."))+
+      panel("Members by gender","Membership split.",AVAIL.gender?donut(uniqSorted(mems.map(function(x){return x.gender})).map(function(g){return[g,mems.filter(function(x){return x.gender===g}).length]}).filter(function(r){return r[1]>0}),fmtN):naPanel("No gender column (الجنس) was found in the uploaded data."))+
+      panel("Members by age group","Older bands claim more often and cost more per claim.",AVAIL.age?barChart(AGE_GROUPS.concat(["Unknown"]).map(function(a){return[a,mems.filter(function(x){return ageGroup(x.age)===a}).length]}).filter(function(r){return r[1]>0}),fmtN):naPanel("No age or date-of-birth column was found in the uploaded data."))+
+    "</div>"+
+    '<div class="grid2">'+
+      panel("Members by region","Where the insured population lives.",AVAIL.region?barChart(sortedRows(groupBy(mems,function(x){return x.region}),function(r){return r.length}),fmtN):naPanel("No region/city column was found in the uploaded data."))+
+      panel("Utilization by plan","Share of active members who claimed at least once, by plan.",
+        !(AVAIL.memberUniverse&&AVAIL.claims&&AVAIL.plan)?naPanel("Needs a members/policies file with plan, plus claims, to calculate utilization by plan.")
+        :barChart(PLANS.map(function(p){
+          var act=mems.filter(function(x){return x.plan===p[0]&&memberActiveIn(x,months[months.length-1])});
+          var ids={};cl.filter(function(c){return c.member.plan===p[0]}).forEach(function(c){ids[c.member.id]=1});
+          return[p[0],act.length?Object.keys(ids).length/act.length*100:0];
+        }),function(v){return fmtPct(v)}))+
+    "</div>";
+
+  /* ---- Providers ---- */
+  var provs=providerRows(cl);
+  $("page-providers").innerHTML=
+    '<div class="kpis">'+
+      kpiOrNA("Providers in network",AVAIL.providers,"no provider column or providers file in the uploaded data",plainKpi("Providers in network",fmtN(providers.length),"hospitals & clinics in the data"))+
+      kpiOrNA("Providers with claims",AVAIL.claims,"no claim rows in the uploaded data",plainKpi("Providers with claims",fmtN(provs.length),"in the filtered set"))+
+      kpiOrNA("Network avg claim",AVAIL.claimed,"no claimed amount column in the uploaded data",plainKpi("Network avg claim",fmtSAR(networkAvg),"benchmark for provider ranking"))+
+      kpiOrNA("Fastest settlement",AVAIL.settlement&&provs.length,"needs settlement timing per claim",plainKpi("Fastest settlement",(provs.length?Math.min.apply(null,provs.map(function(p){return p.settle})):0).toFixed(1)+" days","best provider average"))+
+    "</div>"+
+    '<div class="grid2">'+
+      panel("Top 10 providers by claims cost","Paid amount concentration — negotiate here first.",AVAIL.paid&&provs.length?barChart(provs.slice().sort(function(a,b){return b.paid-a.paid}).slice(0,10).map(function(p){return[p.name,p.paid]}),fmtSAR):naPanel(AVAIL.claims?"No paid amount column was found in the uploaded data.":"Upload claims with a provider column to rank providers by cost."))+
+      panel("Top 10 providers by claim count","Volume leaders in the network.",provs.length?barChart(provs.slice().sort(function(a,b){return b.claims-a.claims}).slice(0,10).map(function(p){return[p.name,p.claims]}),fmtN):naPanel("Upload claims with a provider column to rank providers by volume."))+
+    "</div>"+
+    panel("Provider ranking","Search and sort. Conditional formatting: denial &gt; 12% or average claim ≥ 30% above network average is flagged red.",
+      '<div class="table-tools"><input type="search" id="provSearch" placeholder="Search provider…" value="'+esc(provSearch)+'" aria-label="Search provider">'+
+      '<select id="provSort" aria-label="Sort providers by">'+
+      [["paid","Sort: paid amount"],["claims","Sort: claim count"],["avgCost","Sort: average claim cost"],["denialRate","Sort: denial rate"],["settle","Sort: settlement time"]]
+      .map(function(o){return '<option value="'+o[0]+'"'+(provSort===o[0]?" selected":"")+">"+o[1]+"</option>"}).join("")+
+      '</select></div><div id="provTable">'+(cl.length?providerTable(cl,networkAvg)
+        :providers.length?'<table><thead><tr><th># Provider</th><th>Region</th><th>Claims</th><th>Paid</th></tr></thead><tbody>'+
+          providers.map(function(pr,i){return "<tr><td><b>"+(i+1)+".</b> "+esc(pr.name)+"</td><td>"+esc(pr.region||"—")+"</td><td>—</td><td>—</td></tr>"}).join("")+
+          '</tbody></table><p class="hint" style="margin-top:10px">Provider directory loaded. Upload claims as well and cost, denial and settlement columns will fill in.</p>'
+        :naPanel("No providers in the uploaded data."))+"</div>");
+  if($("provSearch"))$("provSearch").addEventListener("input",function(e){provSearch=e.target.value;if(cl.length)$("provTable").innerHTML=providerTable(cl,networkAvg)});
+  if($("provSort"))$("provSort").addEventListener("change",function(e){provSort=e.target.value;if(cl.length)$("provTable").innerHTML=providerTable(cl,networkAvg)});
+
+  /* ---- Financial ---- */
+  var planFin=PLANS.map(function(p){
+    var pc=cl.filter(function(c){return c.member.plan===p[0]});
+    var pp=pr.filter(function(x){return x.plan===p[0]});
+    var prem=sum(pp,function(x){return x.collected}),paid=sum(pc,function(c){return c.paid});
+    return{name:p[0],premium:prem,paid:paid,mlr:prem?paid/prem*100:0,profit:prem-paid};
+  }).filter(function(r){return r.premium>0||r.paid>0});
+  $("page-financial").innerHTML=
+    '<div class="kpis">'+
+      kpiOrNA("Premium revenue (collected)",AVAIL.premium,"no premium amount in the uploaded data",kpiCard("Premium revenue (collected)",fmtSAR(M.premium),"premium",series,months,fmtSAR,false,"#a78bfa"))+
+      kpiOrNA("Premium billed",AVAIL.billed,"needs separate billed and collected premium columns",plainKpi("Premium billed",fmtSAR(M.billed),"collection rate "+fmtPct(M.collection)))+
+      kpiOrNA("Claims paid",AVAIL.paid,"no paid amount (or Paid status) in the uploaded data",kpiCard("Claims paid",fmtSAR(M.paid),"paid",series,months,fmtSAR,true,"#2dd4bf"))+
+      kpiOrNA("Total claimed",AVAIL.claimed,"no claimed amount column in the uploaded data",kpiCard("Total claimed",fmtSAR(M.claimed),"claimed",series,months,fmtSAR,true,"#fbbf24"))+
+      kpiOrNA("Medical Loss Ratio",AVAIL.premium&&AVAIL.paid,"needs both premium revenue and paid amounts",kpiCard("Medical Loss Ratio",fmtPct(M.mlr),"mlr",series,months,fmtPct,true,"#f472b6"))+
+      kpiOrNA("Avg premium / member / month",AVAIL.premium&&AVAIL.memberMonths,"needs premium plus member-months",kpiCard("Avg premium / member / month",fmtSAR(M.avgPremium),"avgPremium",series,months,fmtSAR,false,"#60a5fa"))+
+      kpiOrNA("Cost PMPM",AVAIL.paid&&AVAIL.memberMonths,"needs paid amounts plus member-months",kpiCard("Cost PMPM",fmtSAR(M.pmpm),"pmpm",series,months,fmtSAR,true,"#fb7185"))+
+      kpiOrNA("Gross profit / loss",AVAIL.premium&&AVAIL.paid,"needs both premium revenue and paid amounts",kpiCard("Gross profit / loss",fmtSAR(M.profit),"profit",series,months,fmtSAR,false,"#34d399"))+
+    "</div>"+
+    panel("Premium vs. claims paid vs. MLR — monthly","The core insurance P&amp;L trend. MLR above 85% (dashed pink, right axis) triggers the red alert.",
+      (AVAIL.premium&&AVAIL.paid)?lineChart(series,months)
+      :AVAIL.paid?barChart(months.map(function(mo){return[MONTHS[mo].label,series[mo].paid]}),fmtSAR)
+      :AVAIL.premium?barChart(months.map(function(mo){return[MONTHS[mo].label,series[mo].premium]}),fmtSAR)
+      :naPanel("Upload premium and/or paid claim amounts with dates to see the monthly P&amp;L trend."))+
+    '<div class="grid2">'+
+      panel("Profitability by plan","Premium, paid claims and MLR per plan tier.",
+        '<table><thead><tr><th>Plan</th><th>Premium</th><th>Paid</th><th>MLR</th><th>Gross</th></tr></thead><tbody>'+
+        planFin.map(function(r){return "<tr><td><b>"+esc(r.name)+"</b></td><td>"+(AVAIL.premium?fmtSAR(r.premium):"—")+"</td><td>"+(AVAIL.paid?fmtSAR(r.paid):"—")+
+          '</td><td>'+(AVAIL.premium&&AVAIL.paid?'<span class="pill '+(r.mlr>85?"bad":r.mlr>75?"warn":"good")+'">'+fmtPct(r.mlr)+"</span>":"—")+"</td><td>"+(AVAIL.premium&&AVAIL.paid?fmtSAR(r.profit):"—")+"</td></tr>"}).join("")+
+        "</tbody></table>")+
+      panel("MLR by region","Loss ratio per member region — reprice or renegotiate the red zones.",
+        !(AVAIL.premium&&AVAIL.paid&&AVAIL.region)?naPanel("Needs premium, paid amounts and region in the uploaded data.")
+        :barChart(REGIONS.map(function(rg){
+          var rc=cl.filter(function(c){return c.member.region===rg[0]});
+          var rp=pr.filter(function(p){return p.region===rg[0]});
+          var prem=sum(rp,function(p){return p.collected});
+          return[rg[0],prem?sum(rc,function(c){return c.paid})/prem*100:0];
+        }).filter(function(r){return r[1]>0}),function(v){return fmtPct(v)}))+
+    "</div>";
+
+  /* ---- Risk ---- */
+  var byMember=groupBy(cl,function(c){return c.member.id});
+  var memberCost=Object.keys(byMember).map(function(id){
+    var rows=byMember[id];
+    return{mem:rows[0].member,claims:rows.length,paid:sum(rows,function(c){return c.paid}),claimed:sum(rows,function(c){return c.claimed})};
+  }).sort(function(a,b){return b.paid-a.paid});
+  var top1=Math.max(1,Math.round(memberCost.length*.01)),top5=Math.max(1,Math.round(memberCost.length*.05));
+  var top1Cost=sum(memberCost.slice(0,top1),function(x){return x.paid});
+  var top5Cost=sum(memberCost.slice(0,top5),function(x){return x.paid});
+  var repeat=memberCost.filter(function(x){return x.claims>=5}).length;
+  var chronicRows=[["Diabetes","diabetes"],["Hypertension","hypertension"],["Asthma","asthma"],["Heart disease","heart"]]
+    .map(function(c){return[c[0],mems.length?mems.filter(function(x){return x[c[1]]}).length/mems.length*100:0]});
+  $("page-risk").innerHTML=
+    '<div class="kpis">'+
+      kpiOrNA("High-cost members (top 1%)",AVAIL.paid&&AVAIL.memberId,"needs paid amounts and member IDs",plainKpi("High-cost members (top 1%)",fmtN(top1),fmtSAR(top1Cost)+" = "+fmtPct(M.paid?top1Cost/M.paid*100:0)+" of paid"))+
+      kpiOrNA("High-cost members (top 5%)",AVAIL.paid&&AVAIL.memberId,"needs paid amounts and member IDs",plainKpi("High-cost members (top 5%)",fmtN(top5),fmtSAR(top5Cost)+" = "+fmtPct(M.paid?top5Cost/M.paid*100:0)+" of paid"))+
+      kpiOrNA("Repeat claimants (5+ claims)",AVAIL.claims&&AVAIL.memberId,"needs claims with member IDs",plainKpi("Repeat claimants (5+ claims)",fmtN(repeat),fmtPct(memberCost.length?repeat/memberCost.length*100:0)+" of claiming members"))+
+      kpiOrNA("Flagged / suspicious claims",AVAIL.flagged,"no fraud/suspicious flag column in the uploaded data",plainKpi("Flagged / suspicious claims",fmtN(M.flagged),fmtPct(M.claims?M.flagged/M.claims*100:0)+" of submitted — review queue"))+
+      kpiOrNA("Emergency share",AVAIL.claimType,"no claim type column in the uploaded data",plainKpi("Emergency share",fmtPct(M.emergencyShare),"vs. planned treatment "+fmtPct(100-M.emergencyShare)))+
+      kpiOrNA("Inpatient admissions / 1,000",AVAIL.memberUniverse&&AVAIL.claimType,"needs a members/policies file plus claim types",plainKpi("Inpatient admissions / 1,000",M.inpatientPer1000.toFixed(1),"per 1,000 active members"))+
+      kpiOrNA("Avg length of stay",AVAIL.los,"needs length-of-stay or admission/discharge dates",plainKpi("Avg length of stay",M.los.toFixed(1)+" days","inpatient claims only"))+
+      kpiOrNA("Chronic prevalence",AVAIL.chronic,"needs chronic-condition flags (diabetes, hypertension, asthma, heart) on members",plainKpi("Chronic prevalence",fmtPct(mems.length?mems.filter(function(x){return x.diabetes||x.hypertension||x.asthma||x.heart}).length/mems.length*100:0),"members with ≥1 chronic flag"))+
+    "</div>"+
+    '<div class="grid2">'+
+      panel("Chronic disease prevalence","Share of members flagged per condition — disease-management program targets.",AVAIL.chronic?barChart(chronicRows,function(v){return fmtPct(v)}):naPanel("Upload members with chronic-condition flags (diabetes / hypertension / asthma / heart disease — Arabic headers work) to see prevalence."))+
+      panel("Emergency vs. planned treatment","Emergency care is the most expensive entry point; steer planned care to network clinics.",
+        !AVAIL.claimType?naPanel("No claim type column was found in the uploaded data.")
+        :donut([["Emergency",cl.filter(function(c){return c.type==="Emergency"}).length],["Planned / other",cl.filter(function(c){return c.type!=="Emergency"}).length]].filter(function(r){return r[1]>0}),fmtN))+
+    "</div>"+
+    panel("Top 10 high-cost members","Highest paid amount per member in the filtered set — case-management candidates.",
+      !(AVAIL.paid&&AVAIL.memberId&&memberCost.length)?naPanel("Needs claims with member IDs and paid amounts.")
+      :'<table><thead><tr><th>Member</th><th class="hide-m">Age / Gender</th><th class="hide-m">Region</th><th>Plan</th><th>Claims</th><th>Claimed</th><th>Paid</th></tr></thead><tbody>'+
+      memberCost.slice(0,10).map(function(x){return "<tr><td class='mono'>"+esc(x.mem.id)+'</td><td class="hide-m">'+(x.mem.age==null?"—":x.mem.age)+" / "+esc(x.mem.gender)+
+        '</td><td class="hide-m">'+esc(x.mem.region)+"</td><td>"+esc(x.mem.plan)+"</td><td>"+x.claims+"</td><td>"+(AVAIL.claimed?fmtSAR(x.claimed):"—")+"</td><td><b>"+fmtSAR(x.paid)+"</b></td></tr>"}).join("")+
+      "</tbody></table>");
+
+  window._exportRows=cl;
+}
+</script>
+<script>
+"use strict";
+/* ============ Export CSV ============ */
+$("exportBtn").addEventListener("click",function(){
+  var rows=window._exportRows||[];
+  var head="claim_id,month,member_id,age,gender,region,plan,provider,claim_type,status,diagnosis,icd10,procedure,cpt,claimed_sar,approved_sar,paid_sar,settlement_days,denial_reason,flagged";
+  function csvCell(v){
+    var s=v==null?"":String(v);
+    if(/^[=+@\t\r]/.test(s)||/^-[^0-9]/.test(s))s="'"+s;
+    return '"'+s.replace(/"/g,'""')+'"';
+  }
+  var lines=rows.map(function(c){
+    return [c.id,(MONTHS[c.month]||{}).label||"",c.member.id,c.member.age,c.member.gender,c.member.region,c.member.plan,
+      c.provider.name,c.type,c.status,c.diag,c.icd,c.proc[0],c.proc[1],
+      c.claimed,c.approved,c.paid,c.settle,c.denial||"",c.flagged?"yes":"no"].map(csvCell).join(",");
+  });
+  var blob=new Blob([head+"\n"+lines.join("\n")],{type:"text/csv"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="healthcare-insurance-claims-filtered.csv";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+});
+
+render();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+"use strict";
+/* ================================================================
+   Upload engine — CSV / Excel / JSON, parsed 100% in the browser.
+   Auto-maps English + Arabic headers, previews mapping, then
+   rebuilds the whole data model so every KPI recalculates.
+   ================================================================ */
+var SAMPLE_STATE={claims:claims,members:members,premiums:premiums,providers:providers,
+  MONTHS:MONTHS,REGIONS:REGIONS,PLANS:PLANS,TYPES:TYPES,DIAG:DIAG,
+  AVAIL:Object.assign({},AVAIL),DATA_SOURCE:Object.assign({},DATA_SOURCE)};
+
+/* ---------- canonical fields & header synonyms (EN + AR) ---------- */
+var FIELD_DEFS=[
+ ["settlement_date","Settlement date",["settlement date","settled date","payment date","date paid","تاريخ التسوية","تاريخ الدفع","تاريخ السداد"]],
+ ["admission_date","Admission date",["admission date","admit date","تاريخ الدخول","تاريخ التنويم","تاريخ القبول"]],
+ ["discharge_date","Discharge date",["discharge date","تاريخ الخروج","تاريخ المغادرة"]],
+ ["policy_start","Policy start date",["policy start","policy start date","start date","effective date","coverage start","تاريخ بداية الوثيقة","تاريخ بدء الوثيقة","تاريخ البدء","بداية التغطية","من تاريخ"]],
+ ["policy_end","Policy end date",["policy end","policy end date","end date","expiry date","expiration date","coverage end","تاريخ نهاية الوثيقة","تاريخ انتهاء الوثيقة","تاريخ الانتهاء","نهاية التغطية","إلى تاريخ"]],
+ ["join_date","Join / enrollment date",["join date","joining date","enrollment date","registration date","member since","تاريخ الانضمام","تاريخ الاشتراك","تاريخ التسجيل","تاريخ العضوية"]],
+ ["dob","Date of birth",["date of birth","dob","birth date","تاريخ الميلاد","الميلاد"]],
+ ["claim_id","Claim ID",["claim id","claim number","claim no","رقم المطالبة","رقم الطلب","كود المطالبة"]],
+ ["policy_id","Policy ID",["policy id","policy number","policy no","رقم الوثيقة","رقم البوليصة","رقم وثيقة التأمين"]],
+ ["member_id","Member ID",["member id","member number","member no","insured id","subscriber id","patient id","member","insured","subscriber","رقم العضو","الرقم التأميني","رقم المشترك","رقم المؤمن له","العضو","المشترك","المؤمن له"]],
+ ["provider_id","Provider ID",["provider id","hospital id","provider code","رقم مقدم الخدمة","كود المستشفى","رقم المستشفى","كود مقدم الخدمة"]],
+ ["member_name","Member name",["member name","patient name","insured name","subscriber name","اسم العضو","اسم المريض","اسم المشترك","اسم المؤمن له","المريض"]],
+ ["provider_name","Provider / hospital",["provider name","hospital name","provider","hospital","clinic","facility","medical provider","مقدم الخدمة","المستشفى","اسم المستشفى","المنشأة الصحية","الجهة العلاجية","المجمع الطبي","العيادة"]],
+ ["monthly_premium","Monthly premium",["monthly premium","premium per month","القسط الشهري","قسط شهري"]],
+ ["annual_premium","Annual premium",["annual premium","yearly premium","القسط السنوي","قسط سنوي"]],
+ ["billed_amount","Billed premium",["billed premium","billed amount","premium billed","القسط المستحق","المبلغ المستحق","المفوتر","قسط مفوتر"]],
+ ["collected_amount","Collected premium",["collected premium","premium collected","paid premium","premium paid","collected amount","القسط المحصل","القسط المدفوع","المحصل","المبلغ المحصل"]],
+ ["premium_amount","Premium amount",["premium amount","premium","insurance premium","القسط","قيمة القسط","القسط التأميني","مبلغ القسط","قيمة الاشتراك","الاشتراك"]],
+ ["claimed_amount","Claimed amount",["claimed amount","claim amount","total claimed","billed claim","amount","total amount","قيمة المطالبة","مبلغ المطالبة","المبلغ المطالب به","إجمالي المطالبة","المبلغ","القيمة","إجمالي الفاتورة","قيمة الفاتورة"]],
+ ["approved_amount","Approved amount",["approved amount","amount approved","المبلغ المعتمد","قيمة الموافقة","المبلغ الموافق عليه","المعتمد"]],
+ ["paid_amount","Paid amount",["paid amount","amount paid","net paid","paid","المبلغ المدفوع","قيمة الدفع","المدفوع","صافي المدفوع","المسدد"]],
+ ["member_months","Member-months",["member months","member-months","أشهر الأعضاء","عضو شهر"]],
+ ["members_count","Member count",["member count","members count","number of members","members","عدد الأعضاء","عدد المشتركين","عدد المؤمن لهم","الأعضاء"]],
+ ["settlement_days","Settlement days",["settlement days","days to settle","turnaround days","turnaround","مدة التسوية","أيام التسوية","عدد أيام التسوية","مدة المعالجة"]],
+ ["length_of_stay","Length of stay (days)",["length of stay","los","stay days","مدة الإقامة","أيام التنويم","عدد أيام الإقامة","مدة التنويم"]],
+ ["denial_reason","Denial reason",["denial reason","rejection reason","reason for denial","سبب الرفض","سبب رفض المطالبة","أسباب الرفض"]],
+ ["fraud_flag","Fraud / suspicious flag",["fraud flag","fraud","suspicious","flagged","is fraud","احتيال","مشتبه","علامة الاحتيال","اشتباه"]],
+ ["claim_type","Claim type",["claim type","benefit type","service type","type of claim","نوع المطالبة","نوع الخدمة","نوع المنفعة","تصنيف المطالبة","نوع العلاج"]],
+ ["status","Status",["claim status","policy status","member status","status","الحالة","حالة المطالبة","حالة الوثيقة","حالة الطلب","حالة العضو"]],
+ ["renewal_status","Renewal status",["renewal status","renewed","is renewed","حالة التجديد","تم التجديد","مجدد"]],
+ ["diagnosis","Diagnosis",["diagnosis","diagnosis name","disease","condition","التشخيص","اسم التشخيص","المرض","الحالة المرضية"]],
+ ["icd10","ICD-10 code",["icd10","icd-10","icd code","icd","كود التشخيص","رمز التشخيص"]],
+ ["procedure","Procedure",["procedure","procedure name","service name","الإجراء","اسم الإجراء","الخدمة الطبية"]],
+ ["cpt","CPT code",["cpt code","cpt","كود الإجراء","رمز الإجراء"]],
+ ["plan","Plan type",["plan type","insurance plan","plan","coverage plan","الخطة","نوع الخطة","خطة التأمين","فئة التأمين","الشريحة","فئة التغطية"]],
+ ["region","Region",["region","area","province","المنطقة","المحافظة","الإقليم"]],
+ ["city","City",["city","المدينة"]],
+ ["age","Age",["age","member age","العمر","السن","عمر العضو"]],
+ ["gender","Gender",["gender","sex","الجنس","النوع"]],
+ ["chronic_diabetes","Diabetes flag",["diabetes","diabetic","السكري","مرض السكري","سكر"]],
+ ["chronic_hypertension","Hypertension flag",["hypertension","high blood pressure","ضغط الدم","ارتفاع ضغط الدم","الضغط"]],
+ ["chronic_asthma","Asthma flag",["asthma","الربو"]],
+ ["chronic_heart","Heart disease flag",["heart disease","cardiac","أمراض القلب","القلب"]],
+ ["chronic_condition","Chronic condition",["chronic condition","chronic disease","chronic","الأمراض المزمنة","مرض مزمن","حالة مزمنة","المزمن"]],
+ ["specialty","Provider specialty",["specialty","speciality","department","التخصص","القسم"]],
+ ["period_month","Month",["month","الشهر"]],
+ ["period_year","Year",["year","السنة","العام"]],
+ ["date","Date (service / submission / payment)",["service date","claim date","submission date","submitted date","transaction date","invoice date","visit date","date","تاريخ المطالبة","تاريخ الخدمة","تاريخ التقديم","تاريخ الزيارة","التاريخ","تاريخ الفاتورة"]]
+];
+var FIELD_LABEL={};FIELD_DEFS.forEach(function(f){FIELD_LABEL[f[0]]=f[1]});
+function normKey(s){
+  return String(s==null?"":s).toLowerCase()
+    .replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)})
+    .replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)})
+    .replace(/[ً-ٰٟـ]/g,"")
+    .replace(/[إأآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+    .replace(/[^a-z0-9؀-ۿ]/g,"");
+}
+var SYN_NORM=FIELD_DEFS.map(function(f){return[f[0],f[2].map(normKey)]});
+function mapHeader(header){
+  var h=normKey(header);if(!h)return"";
+  var best="",bestScore=0;
+  SYN_NORM.forEach(function(entry){
+    entry[1].forEach(function(syn){
+      if(!syn)return;
+      var score=0;
+      if(h===syn)score=1000+syn.length;
+      else if(syn.length>=4&&h.indexOf(syn)>=0)score=500+syn.length;
+      else if(h.length>=4&&syn.indexOf(h)>=0)score=300+h.length;
+      if(score>bestScore){bestScore=score;best=entry[0]}
+    });
+  });
+  return bestScore>=300?best:"";
+}
+
+/* ---------- value normalization ---------- */
+function latinDigits(s){return String(s).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)})}
+function parseNum(v){
+  if(v==null||v==="")return NaN;
+  if(typeof v==="number")return isFinite(v)?v:NaN;
+  var s=latinDigits(String(v)).trim();
+  if(!s)return NaN;
+  var neg=/^\(.*\)$/.test(s);
+  s=s.replace(/sar|ر\.?\s?س|ريال|ر\.س\.?|\$|€|£|%/gi,"")
+     .replace(/[,\s٬_']/g,"").replace(/[()]/g,"");
+  if(!/[0-9]/.test(s))return NaN;
+  var n=parseFloat(s);
+  return isFinite(n)?(neg?-Math.abs(n):n):NaN;
+}
+var AR_MONTHS={"يناير":1,"فبراير":2,"مارس":3,"ابريل":4,"أبريل":4,"مايو":5,"يونيو":6,"يوليو":7,"اغسطس":8,"أغسطس":8,"سبتمبر":9,"اكتوبر":10,"أكتوبر":10,"نوفمبر":11,"ديسمبر":12};
+var EN_MONTHS={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function hijriToGregorian(y,m,d){
+  var jd=d+Math.ceil(29.5*(m-1))+(y-1)*354+Math.floor((3+11*y)/30)+1948439;
+  var l=jd+68569,n=Math.floor(4*l/146097);l=l-Math.floor((146097*n+3)/4);
+  var i=Math.floor(4000*(l+1)/1461001);l=l-Math.floor(1461*i/4)+31;
+  var j=Math.floor(80*l/2447),day=l-Math.floor(2447*j/80);l=Math.floor(j/11);
+  var month=j+2-12*l,year=100*(n-49)+i+l;
+  return{y:year,m:month,d:day};
+}
+function mkDate(y,m,d){
+  if(y>=1300&&y<=1600){var g=hijriToGregorian(y,m,d||1);y=g.y;m=g.m;d=g.d}
+  if(y<1900||y>2100||m<1||m>12)return null;
+  d=Math.min(Math.max(d||1,1),28);
+  return{y:y,m:m,d:d,time:Date.UTC(y,m-1,d)};
+}
+function parseDateVal(v){
+  if(v==null||v==="")return null;
+  if(v instanceof Date&&!isNaN(v))return mkDate(v.getFullYear(),v.getMonth()+1,v.getDate());
+  if(typeof v==="number"){
+    if(v>20000&&v<90000){var dt=new Date(Math.round((v-25569)*86400000));return mkDate(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate())}
+    return null;
+  }
+  var s=latinDigits(String(v)).trim();
+  if(!s)return null;
+  var m;
+  if(m=s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/))return mkDate(+m[1],+m[2],+m[3]);
+  if(m=s.match(/^(\d{4})[-/.](\d{1,2})$/))return mkDate(+m[1],+m[2],1);
+  if(m=s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/)){
+    var a=+m[1],b=+m[2],yy=+m[3];
+    if(a>12)return mkDate(yy,b,a);           /* DD/MM/YYYY */
+    if(b>12)return mkDate(yy,a,b);           /* MM/DD/YYYY */
+    return mkDate(yy,b,a);                   /* ambiguous → Saudi DD/MM */
+  }
+  if(m=s.match(/^(\d{1,2})[-/.](\d{4})$/))return mkDate(+m[2],+m[1],1);
+  var low=s.toLowerCase();
+  for(var k in EN_MONTHS){if(low.indexOf(k)>=0){var ym=low.match(/(\d{4})/);var dm=low.match(/\b(\d{1,2})\b/);
+    if(ym)return mkDate(+ym[1],EN_MONTHS[k],dm&&+dm[1]<=31?+dm[1]:1)}}
+  for(var ak in AR_MONTHS){if(s.indexOf(ak)>=0){var ym2=s.match(/(\d{4})/);if(ym2)return mkDate(+ym2[1],AR_MONTHS[ak],1)}}
+  var t=Date.parse(s);
+  if(!isNaN(t)){var d2=new Date(t);return mkDate(d2.getFullYear(),d2.getMonth()+1,d2.getDate())}
+  return null;
+}
+function cleanText(v){return v==null?"":String(v).replace(/\s+/g," ").trim()}
+function titleCase(s){return s.replace(/\w\S*/g,function(w){return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()})}
+function normStatus(v){
+  var s=cleanText(v).toLowerCase();if(!s)return"Other";
+  if(/paid|settled|مدفوع|تم الدفع|مسدد|سدد/.test(s))return"Paid";
+  if(/denied|rejected|declined|مرفوض|رفض/.test(s))return"Denied";
+  if(/approved|accepted|authorized|معتمد|مقبول|موافق|اعتماد/.test(s))return"Approved";
+  if(/pending|in progress|under review|processing|قيد|معلق|جاري|جارى|انتظار/.test(s))return"Pending";
+  return"Other";
+}
+function normPolicyState(v){
+  var s=cleanText(v).toLowerCase();if(!s)return"";
+  if(/cancel|expired|terminated|ملغ|منتهي|منتهية|موقوف/.test(s))return"cancelled";
+  if(/renew|مجدد|تجديد/.test(s))return"renewed";
+  if(/active|valid|ساري|سارية|نشط|فعال/.test(s))return"active";
+  return"";
+}
+function normClaimType(v){
+  var s=cleanText(v);if(!s)return"Unknown";
+  var low=s.toLowerCase();
+  if(/inpatient|تنويم|داخلي|مقيم|hospitalization/.test(low))return"Inpatient";
+  if(/outpatient|عيادات|خارجي|clinic visit/.test(low))return"Outpatient";
+  if(/emergency|طوارئ|اسعاف|إسعاف/.test(low))return"Emergency";
+  if(/pharmacy|أدوية|ادوية|صيدلية|دواء/.test(low))return"Pharmacy";
+  if(/dental|أسنان|اسنان/.test(low))return"Dental";
+  if(/optical|عيون|بصريات|نظارات|vision/.test(low))return"Optical";
+  if(/maternity|ولادة|حمل|أمومة/.test(low))return"Maternity";
+  if(/chronic|مزمن/.test(low))return"Chronic";
+  return titleCase(s);
+}
+function normPlan(v){
+  var s=cleanText(v);if(!s)return"Unknown";
+  var low=s.toLowerCase();
+  if(/\bvip\b|كبار|بلاتيني|platinum/.test(low))return"VIP";
+  if(/premium|مميز|ذهبي|gold/.test(low))return"Premium";
+  if(/standard|قياسي|فضي|silver|متوسط/.test(low))return"Standard";
+  if(/basic|أساسي|اساسي|أساسية|برونزي|bronze/.test(low))return"Basic";
+  return titleCase(s);
+}
+function normGender(v){
+  var s=cleanText(v).toLowerCase();if(!s)return"Unknown";
+  if(/^(m|male|man)$|ذكر|رجل/.test(s))return"Male";
+  if(/^(f|female|woman)$|أنثى|انثى|امرأة|امراه/.test(s))return"Female";
+  return"Unknown";
+}
+function parseBool(v){
+  if(typeof v==="boolean")return v;
+  if(typeof v==="number")return v!==0;
+  var s=cleanText(v).toLowerCase();if(!s)return null;
+  if(/^(true|yes|y|1|نعم|صح|موجود|مصاب)$/.test(s))return true;
+  if(/^(false|no|n|0|لا|غير موجود|سليم)$/.test(s))return false;
+  return null;
+}
+function parseAge(v,dobVal){
+  var n=parseNum(v);
+  if(isFinite(n)&&n>=0&&n<=120)return Math.round(n);
+  if(isFinite(n)&&n>=1920&&n<=2100)return Math.max(0,new Date().getFullYear()-Math.round(n));
+  var d=parseDateVal(dobVal);
+  if(d)return Math.max(0,Math.floor((Date.now()-d.time)/(365.25*86400000)));
+  return null;
+}
+
+/* ---------- file parsing ---------- */
+function parseCSVText(text){
+  text=text.replace(/^﻿/,"");
+  var firstLine=text.split(/\r?\n/)[0]||"";
+  var delims=[",",";","\t","|"],delim=",",best=-1;
+  delims.forEach(function(d){var c=firstLine.split(d).length;if(c>best){best=c;delim=d}});
+  var rows=[],row=[],field="",inQ=false,i,ch;
+  for(i=0;i<text.length;i++){
+    ch=text[i];
+    if(inQ){
+      if(ch==='"'){if(text[i+1]==='"'){field+='"';i++}else inQ=false}
+      else field+=ch;
+    }else if(ch==='"'&&field===""){inQ=true}
+    else if(ch===delim){row.push(field);field=""}
+    else if(ch==="\n"||ch==="\r"){
+      if(ch==="\r"&&text[i+1]==="\n")i++;
+      row.push(field);field="";rows.push(row);row=[];
+    }else field+=ch;
+  }
+  if(field!==""||row.length){row.push(field);rows.push(row)}
+  return rows;
+}
+function rowsToSheet(fileName,sheetName,rawRows,typeHint){
+  var rows=(rawRows||[]).filter(function(r){return r&&r.some(function(c){return cleanText(c)!==""})});
+  if(rows.length<2)return{error:"“"+sheetName+"” in "+fileName+" is empty or has no data rows — skipped."};
+  /* find the real header row within the first 8 rows (skips title rows) */
+  var headerIdx=0,bestScore=-1;
+  for(var i=0;i<Math.min(8,rows.length-1);i++){
+    var score=0;
+    rows[i].forEach(function(c){if(mapHeader(c))score++});
+    if(score>bestScore){bestScore=score;headerIdx=i}
+  }
+  var headers=rows[headerIdx].map(function(h,j){var t=cleanText(h);return t||("Column "+(j+1))});
+  var data=rows.slice(headerIdx+1).filter(function(r){return r.some(function(c){return cleanText(c)!==""})});
+  if(!data.length)return{error:"“"+sheetName+"” in "+fileName+" has headers but no data rows — skipped."};
+  var mapping=headers.map(mapHeader);
+  var sheet={id:"s"+Math.random().toString(36).slice(2,9),fileName:fileName,sheetName:sheetName,
+    headers:headers,rows:data,mapping:mapping,typeHint:typeHint||""};
+  sheet.type=detectType(sheet);
+  return{sheet:sheet};
+}
+function sheetFields(sheet){
+  var set={};
+  sheet.mapping.forEach(function(f){if(f)set[f]=1});
+  return set;
+}
+function detectType(sheet){
+  var f=sheetFields(sheet);
+  var hint=(sheet.typeHint+" "+sheet.sheetName+" "+sheet.fileName).toLowerCase();
+  var claim=(f.claim_id?2:0)+((f.claimed_amount||f.paid_amount)?2:0)+(f.approved_amount?1:0)+
+    (f.claim_type?2:0)+(f.denial_reason?2:0)+(f.diagnosis?1:0)+(f.status?1:0);
+  var premium=(f.premium_amount||f.monthly_premium||f.annual_premium||f.billed_amount||f.collected_amount)?2:0;
+  var policy=(f.policy_id?2:0)+(f.policy_start?1:0)+(f.policy_end?1:0)+(f.plan?1:0);
+  var member=(f.member_id?2:0)+(f.age||f.dob?1:0)+(f.gender?1:0)+(f.join_date?1:0);
+  var provider=(f.provider_name?2:0)+(f.provider_id?1:0)+(f.specialty?2:0);
+  if(/claim|مطالب/.test(hint))claim+=2;
+  if(/member|عضو|أعضاء|مشترك/.test(hint))member+=2;
+  if(/premium|payment|قسط|أقساط|دفعات/.test(hint))premium+=2;
+  if(/polic|وثيقة|وثائق|بوليصة/.test(hint))policy+=2;
+  if(/provider|hospital|مستشف|مقدم/.test(hint))provider+=2;
+  if(claim>=3&&(premium>=2||policy>=4))return"combined";
+  if(claim>=3)return"claims";
+  if(policy>=3&&premium>=2)return"policies";
+  if(premium>=2&&claim<3)return"premiums";
+  if(policy>=3)return"policies";
+  if(member>=2)return"members";
+  if(provider>=2)return"providers";
+  if(f.member_id)return"members";
+  return"combined";
+}
+var TYPE_LABEL={claims:"Claims",members:"Members",policies:"Policies",premiums:"Premiums / Payments",
+  providers:"Providers",combined:"Combined (claims + members + premium)"};
+function criticalMissing(sheet){
+  var f=sheetFields(sheet),miss=[];
+  function need(cond,label){if(!cond)miss.push(label)}
+  if(sheet.type==="claims"||sheet.type==="combined"){
+    need(f.claimed_amount||f.paid_amount||f.approved_amount,"a claim amount (claimed / approved / paid)");
+    need(f.date||f.period_month||f.settlement_date,"a claim date");
+  }
+  if(sheet.type==="combined")need(f.premium_amount||f.monthly_premium||f.collected_amount||f.member_id,"premium amount or member ID");
+  if(sheet.type==="members")need(f.member_id||f.member_name,"member ID or name");
+  if(sheet.type==="premiums")need(f.premium_amount||f.monthly_premium||f.annual_premium||f.billed_amount||f.collected_amount,"a premium amount");
+  if(sheet.type==="policies"){need(f.policy_id||f.member_id,"policy or member ID");need(f.premium_amount||f.monthly_premium||f.annual_premium||f.plan,"premium amount or plan")}
+  if(sheet.type==="providers")need(f.provider_name||f.provider_id,"provider name or ID");
+  return miss;
+}
+function sheetConfidence(sheet){
+  var mapped=sheet.mapping.filter(Boolean).length;
+  var ratio=sheet.headers.length?mapped/sheet.headers.length:0;
+  var miss=criticalMissing(sheet).length;
+  if(miss===0&&ratio>=0.55)return"high";
+  if(miss===0||ratio>=0.4)return"med";
+  return"low";
+}
+function getVal(sheet,row,field){
+  for(var i=0;i<sheet.mapping.length;i++){
+    if(sheet.mapping[i]===field){
+      var v=row[i];
+      if(v!=null&&cleanText(v)!=="")return v;
+    }
+  }
+  return null;
+}
+function sheetDQ(sheet){
+  var f=sheetFields(sheet),dq={dup:0,invalidDates:0,invalidAmounts:0,nullCritical:0,checked:0};
+  var idField=sheet.type==="members"?"member_id":sheet.type==="policies"?"policy_id":"claim_id";
+  var seen={},limit=Math.min(sheet.rows.length,20000);
+  for(var i=0;i<limit;i++){
+    var row=sheet.rows[i];dq.checked++;
+    if(f[idField]){var id=cleanText(getVal(sheet,row,idField));
+      if(id){if(seen[id])dq.dup++;seen[id]=1}}
+    ["date","settlement_date","policy_start","join_date"].forEach(function(df){
+      if(f[df]){var v=getVal(sheet,row,df);if(v!=null&&!parseDateVal(v))dq.invalidDates++}
+    });
+    ["claimed_amount","paid_amount","approved_amount","premium_amount","monthly_premium","collected_amount"].forEach(function(af){
+      if(f[af]){var v=getVal(sheet,row,af);if(v!=null&&!isFinite(parseNum(v)))dq.invalidAmounts++}
+    });
+    if((sheet.type==="claims"||sheet.type==="combined")&&
+       getVal(sheet,row,"claimed_amount")==null&&getVal(sheet,row,"paid_amount")==null&&getVal(sheet,row,"approved_amount")==null)dq.nullCritical++;
+  }
+  return dq;
+}
+</script>
+<script>
+"use strict";
+/* ---------- upload UI ---------- */
+var pendingSheets=[],pendingErrors=[];
+function setProgress(pct,txt){
+  var w=$("progressWrap");
+  if(pct==null){w.classList.remove("on");return}
+  w.classList.add("on");
+  $("progressFill").style.width=Math.min(100,Math.max(0,pct))+"%";
+  $("progressTxt").textContent=txt||"";
+}
+function setUploadMsg(html){
+  var m=$("uploadMsg");
+  if(!html){m.classList.remove("on");m.innerHTML="";return}
+  m.classList.add("on");m.innerHTML=html;
+}
+function yieldUI(){return new Promise(function(r){setTimeout(r,0)})}
+$("uploadJumpBtn").addEventListener("click",function(){
+  $("uploadIsland").scrollIntoView({behavior:"smooth",block:"start"});
+});
+var dropZone=$("dropZone"),fileInput=$("fileInput");
+dropZone.addEventListener("click",function(){fileInput.click()});
+dropZone.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fileInput.click()}});
+["dragenter","dragover"].forEach(function(ev){dropZone.addEventListener(ev,function(e){e.preventDefault();dropZone.classList.add("drag")})});
+["dragleave","drop"].forEach(function(ev){dropZone.addEventListener(ev,function(e){e.preventDefault();dropZone.classList.remove("drag")})});
+dropZone.addEventListener("drop",function(e){
+  var files=e.dataTransfer&&e.dataTransfer.files;
+  if(files&&files.length)handleFiles(Array.prototype.slice.call(files));
+});
+fileInput.addEventListener("change",function(){
+  if(fileInput.files.length)handleFiles(Array.prototype.slice.call(fileInput.files));
+  fileInput.value="";
+});
+async function handleFiles(files){
+  pendingSheets=[];pendingErrors=[];
+  setUploadMsg("");
+  var totalRows=0;
+  for(var fi=0;fi<files.length;fi++){
+    var file=files[fi];
+    setProgress((fi)/files.length*100,"Reading "+file.name+" ("+(fi+1)+" of "+files.length+")…");
+    await yieldUI();
+    try{
+      var sheets=await parseFile(file);
+      sheets.forEach(function(r){
+        if(r.error)pendingErrors.push(r.error);
+        else{pendingSheets.push(r.sheet);totalRows+=r.sheet.rows.length}
+      });
+    }catch(err){
+      pendingErrors.push(file.name+": "+(err&&err.message?err.message:"could not be read."));
+    }
+  }
+  setProgress(null);
+  if(!pendingSheets.length){
+    $("previewIsland").classList.remove("on");
+    setUploadMsg('<span class="err">Nothing could be imported.</span> '+pendingErrors.map(esc).join("<br>")+
+      "<br>Try a CSV, Excel (.xlsx/.xls) or JSON file — or download one of the templates above to see the expected format. Your current dashboard data is unchanged.");
+    return;
+  }
+  renderPreview();
+  var high=pendingSheets.every(function(s){return sheetConfidence(s)==="high"});
+  setUploadMsg('<span class="ok">Found '+pendingSheets.length+" sheet(s) · "+fmtN(totalRows)+" rows.</span> "+
+    (high?"Mapping looks confident — one click on <b>Apply import</b> below and the dashboard switches to your data."
+         :"Check the mapping preview below — fix any amber columns with the dropdowns, then click <b>Apply import</b>.")+
+    (pendingErrors.length?'<br><span class="err">'+pendingErrors.map(esc).join("<br>")+"</span>":""));
+  $("previewIsland").scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function parseFile(file){
+  var name=file.name,ext=(name.split(".").pop()||"").toLowerCase();
+  if(file.size===0)throw new Error("the file is empty.");
+  if(ext==="xlsx"||ext==="xls"){
+    if(typeof XLSX==="undefined")throw new Error("the Excel reader could not load (needs internet once). Save the sheet as CSV and upload that instead — CSV works fully offline.");
+    var buf=await file.arrayBuffer();
+    var wb;
+    try{wb=XLSX.read(buf,{type:"array",cellDates:true})}catch(e){throw new Error("this Excel file could not be opened — it may be corrupted or password-protected.")}
+    if(!wb.SheetNames.length)throw new Error("no sheets found in this workbook.");
+    return wb.SheetNames.map(function(sn){
+      var ws=wb.Sheets[sn];
+      var rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:"",raw:true});
+      return rowsToSheet(name,sn,rows,"");
+    });
+  }
+  if(ext==="json"){
+    var text=await file.text();
+    var data;
+    try{data=JSON.parse(text)}catch(e){throw new Error("this JSON file is not valid JSON.")}
+    return jsonToSheets(name,data);
+  }
+  if(ext==="csv"||ext==="tsv"||ext==="txt"){
+    var buf2=await file.arrayBuffer();
+    var txt=new TextDecoder("utf-8").decode(buf2);
+    if((txt.match(/�/g)||[]).length>5){
+      try{txt=new TextDecoder("windows-1256").decode(buf2)}catch(e){}
+    }
+    if(!txt.trim())throw new Error("the file is empty.");
+    return[rowsToSheet(name,name.replace(/\.[^.]+$/,""),parseCSVText(txt),"")];
+  }
+  throw new Error("unsupported file type “."+ext+"”. Please upload CSV, Excel (.xlsx/.xls) or JSON.");
+}
+function jsonToSheets(fileName,data){
+  function objArrayToRows(arr){
+    var keys=[],seen={};
+    arr.forEach(function(o){if(o&&typeof o==="object"&&!Array.isArray(o))
+      Object.keys(o).forEach(function(k){if(!seen[k]){seen[k]=1;keys.push(k)}})});
+    if(!keys.length)return null;
+    var rows=[keys];
+    arr.forEach(function(o){rows.push(keys.map(function(k){
+      var v=o?o[k]:null;
+      return(v!=null&&typeof v==="object")?JSON.stringify(v):(v==null?"":v);
+    }))});
+    return rows;
+  }
+  if(Array.isArray(data)){
+    if(data.length&&Array.isArray(data[0]))return[rowsToSheet(fileName,"JSON data",data,"")];
+    var r=objArrayToRows(data);
+    if(!r)throw new Error("JSON must be a list of records (objects) or an object with claims/members/premiums lists.");
+    return[rowsToSheet(fileName,"JSON data",r,"")];
+  }
+  if(data&&typeof data==="object"){
+    var out=[];
+    Object.keys(data).forEach(function(k){
+      if(Array.isArray(data[k])&&data[k].length){
+        var rows=Array.isArray(data[k][0])?data[k]:objArrayToRows(data[k]);
+        if(rows)out.push(rowsToSheet(fileName,k,rows,k));
+      }
+    });
+    if(out.length)return out;
+    var single=objArrayToRows([data]);
+    if(single)return[rowsToSheet(fileName,"JSON data",single,"")];
+  }
+  throw new Error("JSON must be a list of records (objects) or an object with claims/members/premiums lists.");
+}
+
+/* ---------- mapping preview ---------- */
+function fieldOptions(selected){
+  var opts='<option value=""'+(!selected?" selected":"")+'>— Ignore this column —</option>';
+  FIELD_DEFS.forEach(function(f){
+    opts+='<option value="'+f[0]+'"'+(selected===f[0]?" selected":"")+">"+esc(f[1])+"</option>";
+  });
+  return opts;
+}
+function sheetMetaHtml(sheet){
+  var mapped=sheet.mapping.filter(Boolean).length;
+  var miss=criticalMissing(sheet);
+  var dq=sheetDQ(sheet);
+  var conf=sheetConfidence(sheet);
+  var confTxt=conf==="high"?"High confidence":conf==="med"?"Check mapping":"Needs mapping";
+  var html='<span class="conf '+conf+'">'+confTxt+"</span> "+
+    "<b>"+esc(TYPE_LABEL[sheet.type])+"</b> · "+fmtN(sheet.rows.length)+" rows · "+
+    mapped+" of "+sheet.headers.length+" columns mapped";
+  if(miss.length)html+='<br><span class="warn-t">⚠ Missing critical field(s): '+esc(miss.join(", "))+
+    " — map a column below, or the related KPIs will show “— Not available”.</span>";
+  var dqBits=[];
+  if(dq.dup)dqBits.push(fmtN(dq.dup)+" duplicate ID(s) will be de-duplicated");
+  if(dq.invalidDates)dqBits.push(fmtN(dq.invalidDates)+" unparseable date value(s)");
+  if(dq.invalidAmounts)dqBits.push(fmtN(dq.invalidAmounts)+" invalid amount value(s)");
+  if(dq.nullCritical)dqBits.push(fmtN(dq.nullCritical)+" row(s) with no claim amount");
+  html+="<br>Data quality: "+(dqBits.length?dqBits.join(" · "):"no duplicates, invalid dates or invalid amounts detected")+
+    (sheet.rows.length>20000?" (checked first 20,000 rows)":"")+".";
+  if(mapped===0)html+='<br><span class="warn-t">⚠ No recognizable columns — map them manually with the dropdowns, or use a template above.</span>';
+  return html;
+}
+function renderPreview(){
+  var host=$("previewIsland");
+  var allHigh=pendingSheets.length&&pendingSheets.every(function(s){return sheetConfidence(s)==="high"});
+  host.innerHTML="<h2>Preview — check the mapping, then apply</h2>"+
+    '<p class="hint">Each file/sheet was auto-detected and its columns auto-mapped from English/Arabic headers. '+
+    "Change the dataset type or any column mapping with the dropdowns. Nothing changes in the dashboard until you click Apply, and your files never leave this device.</p>"+
+    pendingSheets.map(function(sheet,si){
+      return '<div class="sheet-card"><div class="sheet-top"><b>'+esc(sheet.fileName)+
+        (sheet.sheetName&&sheet.sheetName!==sheet.fileName.replace(/\.[^.]+$/,"")?" — sheet “"+esc(sheet.sheetName)+"”":"")+"</b></div>"+
+        '<div class="sheet-controls"><label class="f">Detected dataset type'+
+        '<select data-type-select="'+si+'">'+Object.keys(TYPE_LABEL).map(function(t){
+          return '<option value="'+t+'"'+(sheet.type===t?" selected":"")+">"+esc(TYPE_LABEL[t])+"</option>"}).join("")+
+        "</select></label></div>"+
+        '<div class="dq-line" id="sheetMeta-'+si+'">'+sheetMetaHtml(sheet)+"</div>"+
+        '<div class="map-list">'+sheet.headers.map(function(h,ci){
+          var sample="";
+          for(var r=0;r<sheet.rows.length;r++){var v=sheet.rows[r][ci];
+            if(v!=null&&cleanText(v)!==""){sample=cleanText(v);break}}
+          return '<div class="map-row'+(sheet.mapping[ci]?"":" unmapped")+'" id="mapRow-'+si+"-"+ci+'">'+
+            '<span class="map-col">'+esc(h)+"</span>"+
+            '<span class="map-sample">'+(sample?"e.g. "+esc(sample.slice(0,60)):"(empty)")+"</span>"+
+            '<select data-map-sheet="'+si+'" data-map-col="'+ci+'" aria-label="Map column '+esc(h)+'">'+
+            fieldOptions(sheet.mapping[ci])+"</select></div>";
+        }).join("")+"</div></div>";
+    }).join("")+
+    '<div class="preview-actions"><button class="btn primary" id="applyImportBtn" type="button">'+
+    (allHigh?"✓ Apply import — high-confidence mapping, one click":"✓ Apply import — rebuild dashboard from this data")+
+    '</button><button class="btn" id="cancelImportBtn" type="button">Cancel</button>'+
+    '<span class="tpl-label">Applying replaces the sample data for this session. You can reset to sample data any time.</span></div>';
+  host.classList.add("on");
+  host.querySelectorAll("[data-type-select]").forEach(function(sel){
+    sel.addEventListener("change",function(){
+      var sheet=pendingSheets[+sel.dataset.typeSelect];
+      sheet.type=sel.value;
+      $("sheetMeta-"+sel.dataset.typeSelect).innerHTML=sheetMetaHtml(sheet);
+    });
+  });
+  host.querySelectorAll("[data-map-sheet]").forEach(function(sel){
+    sel.addEventListener("change",function(){
+      var si=+sel.dataset.mapSheet,ci=+sel.dataset.mapCol;
+      pendingSheets[si].mapping[ci]=sel.value;
+      $("mapRow-"+si+"-"+ci).classList.toggle("unmapped",!sel.value);
+      $("sheetMeta-"+si).innerHTML=sheetMetaHtml(pendingSheets[si]);
+    });
+  });
+  $("applyImportBtn").addEventListener("click",applyImport);
+  $("cancelImportBtn").addEventListener("click",function(){
+    host.classList.remove("on");host.innerHTML="";
+    setUploadMsg("Import cancelled — the dashboard still shows the previous data.");
+  });
+}
+</script>
+<script>
+"use strict";
+/* ---------- transform uploaded sheets into the dashboard data model ---------- */
+async function applyImport(){
+  var btn=$("applyImportBtn");
+  if(btn){btn.disabled=true;btn.textContent="Importing…"}
+  try{
+    var result=await buildDataset(pendingSheets);
+    if(!result.claims.length&&!result.members.length&&!result.premiums.length&&!result.providersReal){
+      setUploadMsg('<span class="err">No usable records were found</span> with the current mapping. Map at least an amount, member or provider column and try again — the dashboard is unchanged.');
+      if(btn){btn.disabled=false;btn.textContent="✓ Apply import"}
+      return;
+    }
+    claims=result.claims;members=result.members;premiums=result.premiums;providers=result.providers;
+    MONTHS=result.months;REGIONS=result.regions;PLANS=result.plans;TYPES=result.types;DIAG=result.diags;
+    AVAIL=result.avail;
+    var fileNames=uniqSorted(pendingSheets.map(function(s){return s.fileName}));
+    DATA_SOURCE={kind:"uploaded",
+      label:"Uploaded: "+fileNames.join(", "),
+      detail:fmtN(result.totalRows)+" rows · "+result.dateRange};
+    buildFilters(false);
+    provSearch="";provSort="paid";
+    render();
+    updateSourceUI();
+    $("previewIsland").classList.remove("on");
+    $("previewIsland").innerHTML="";
+    var naList=result.naList;
+    setUploadMsg('<span class="ok">✓ Dashboard rebuilt from your data.</span> '+
+      esc(fileNames.join(", "))+" · "+fmtN(result.totalRows)+" rows · "+esc(result.dateRange)+" · "+
+      fmtN(claims.length)+" claims · "+fmtN(members.length)+" members · "+fmtN(providers.length)+" providers."+
+      (result.notes.length?"<br>"+result.notes.map(esc).join("<br>"):"")+
+      (naList.length?'<br><span class="err">Not available from this data (shown as “—”): '+esc(naList.join(", "))+".</span> Upload the missing fields to unlock them.":"")+
+      '<br>Data stays on this device for this session only. <button class="btn small" type="button" id="adjustMappingBtn">Adjust mapping</button>');
+    var adj=$("adjustMappingBtn");
+    if(adj)adj.addEventListener("click",function(){renderPreview();
+      $("previewIsland").scrollIntoView({behavior:"smooth",block:"start"})});
+    window.scrollTo({top:0,behavior:"smooth"});
+  }catch(err){
+    setUploadMsg('<span class="err">Import failed:</span> '+esc(err&&err.message?err.message:"unexpected error")+
+      " — the dashboard still shows the previous data.");
+    if(btn){btn.disabled=false;btn.textContent="✓ Apply import"}
+  }finally{setProgress(null)}
+}
+function updateSourceUI(){
+  var uploaded=DATA_SOURCE.kind==="uploaded";
+  $("dataBadge").textContent=uploaded?("● Uploaded data · "+DATA_SOURCE.detail):"● Sample / demo data · Jan 2025 – Dec 2026";
+  $("dataBadge").className=uploaded?"source-badge":"badge";
+  $("sourceBadge").textContent="Current source: "+DATA_SOURCE.label+(uploaded?" · "+DATA_SOURCE.detail:"");
+  $("resetSampleBtn").hidden=!uploaded;
+  $("pageFooter").textContent=uploaded
+    ?("Showing your uploaded data ("+DATA_SOURCE.label+" · "+DATA_SOURCE.detail+"), parsed in your browser and kept for this session only. "+
+      "Premium KPIs respond to date, region, plan, age and gender filters; claim-type, status and provider filters scope the claims side. "+
+      "KPIs your file cannot support show “— Not available” rather than a guessed number. Use Reset to sample data to bring the demo book back.")
+    :("Sample dataset generated for demonstration: 5,200 members · 24 providers · 24 months. Premium KPIs respond to date, region, plan, age and gender filters; claim-type, status and provider filters scope the claims side (so MLR shows claims cost against the full premium base of the selected member segment). Upload your own CSV / Excel / JSON above and the whole dashboard recalculates from it instantly.");
+}
+$("resetSampleBtn").addEventListener("click",function(){
+  claims=SAMPLE_STATE.claims;members=SAMPLE_STATE.members;premiums=SAMPLE_STATE.premiums;
+  providers=SAMPLE_STATE.providers;MONTHS=SAMPLE_STATE.MONTHS;REGIONS=SAMPLE_STATE.REGIONS;
+  PLANS=SAMPLE_STATE.PLANS;TYPES=SAMPLE_STATE.TYPES;DIAG=SAMPLE_STATE.DIAG;
+  AVAIL=Object.assign({},SAMPLE_STATE.AVAIL);DATA_SOURCE=Object.assign({},SAMPLE_STATE.DATA_SOURCE);
+  provSearch="";provSort="paid";
+  buildFilters(false);render();updateSourceUI();
+  setUploadMsg('<span class="ok">Back to sample data.</span> Uploaded data was cleared from this session.');
+});
+
+async function buildDataset(sheets){
+  var avail={claims:false,premium:false,billed:false,paid:false,claimed:false,approvedAmt:false,memberMonths:false,
+    memberUniverse:false,memberId:false,providers:false,status:false,claimType:false,settlement:false,denialReason:false,
+    diagnosis:false,procedure:false,chronic:false,los:false,flagged:false,retention:false,plan:false,region:false,
+    age:false,gender:false,dates:false};
+  var notes=[],totalRows=0;
+  var fieldPresent={};
+  sheets.forEach(function(sh){
+    totalRows+=sh.rows.length;
+    var f=sheetFields(sh);
+    Object.keys(f).forEach(function(k){
+      /* field counts only if some row actually has a value */
+      for(var i=0;i<sh.rows.length;i++){if(getVal(sh,sh.rows[i],k)!=null){fieldPresent[k]=1;break}}
+    });
+  });
+  /* ---- pass 1: collect dates → month axis ---- */
+  var monthKeys={},minKey=null,maxKey=null;
+  function noteDate(d){if(!d)return;var k=d.y*12+(d.m-1);monthKeys[k]=1;
+    if(minKey==null||k<minKey)minKey=k;if(maxKey==null||k>maxKey)maxKey=k}
+  sheets.forEach(function(sh){
+    sh.rows.forEach(function(row){
+      ["date","policy_start","policy_end","join_date","settlement_date"].forEach(function(df){
+        var v=getVal(sh,row,df);if(v!=null)noteDate(parseDateVal(v));
+      });
+      var pm=getVal(sh,row,"period_month"),py=getVal(sh,row,"period_year");
+      if(pm!=null)noteDate(parseDateVal(pm));
+      if(pm!=null&&py!=null)noteDate(periodDate(pm,py));
+    });
+  });
+  var months=[];
+  if(minKey==null){
+    months=[{y:0,m:1,monthName:"Uploaded period",label:"Uploaded period"}];
+  }else{
+    avail.dates=true;
+    var span=maxKey-minKey+1;
+    var keys=[];
+    if(span<=120){for(var k=minKey;k<=maxKey;k++)keys.push(k)}
+    else keys=Object.keys(monthKeys).map(Number).sort(function(a,b){return a-b});
+    months=keys.map(function(kk){
+      var y=Math.floor(kk/12),m=kk%12+1;
+      return{y:y,m:m,monthName:MONTH_NAMES[m-1],label:MONTH_NAMES[m-1]+" "+y,key:kk};
+    });
+  }
+  var monthIndexByKey={};months.forEach(function(mo,i){if(mo.key!=null)monthIndexByKey[mo.key]=i});
+  function monthIdx(d){
+    if(!d||minKey==null)return 0;
+    var idx=monthIndexByKey[d.y*12+(d.m-1)];
+    return idx==null?0:idx;
+  }
+  function rowDate(sh,row,fields){
+    for(var i=0;i<fields.length;i++){
+      var v=getVal(sh,row,fields[i]);
+      if(v!=null){var d=parseDateVal(v);if(d)return d}
+    }
+    var pm=getVal(sh,row,"period_month"),py=getVal(sh,row,"period_year");
+    if(pm!=null){var pd=parseDateVal(pm);if(pd)return pd}
+    if(pm!=null&&py!=null)return periodDate(pm,py);
+    if(py!=null){var yy=parseNum(py);if(isFinite(yy))return mkDate(Math.round(yy),1,1)}
+    return null;
+  }
+  function periodDate(pm,py){
+    var y=parseNum(py);if(!isFinite(y))return null;
+    var m=parseNum(pm);
+    if(!isFinite(m)){var s=cleanText(pm).toLowerCase();
+      for(var k in EN_MONTHS)if(s.indexOf(k)>=0)m=EN_MONTHS[k];
+      for(var ak in AR_MONTHS)if(cleanText(pm).indexOf(ak)>=0)m=AR_MONTHS[ak];
+    }
+    if(!isFinite(m)||m<1||m>12)return null;
+    return mkDate(Math.round(y),Math.round(m),1);
+  }
+
+  /* ---- entity stores ---- */
+  var memberMap=new Map(),providerMap=new Map(),claimsArr=[],premiumAgg=new Map();
+  var seenClaimIds=new Set(),seenPolicyIds=new Set(),premiumDedup=new Set(),memberMonthSeen=new Set();
+  var dq={dupClaims:0,invalidDates:0,invalidAmounts:0,missingDates:0,missingAmounts:0,undated:0};
+  var genMember=0,genClaim=0;
+  function ensureMember(sh,row,forceNew){
+    var id=cleanText(getVal(sh,row,"member_id"));
+    var name=cleanText(getVal(sh,row,"member_name"));
+    var key=id||name;
+    if(!key||forceNew){key="__row"+(++genMember);id=id||("MBR-U-"+genMember)}
+    else id=id||name;
+    var mem=memberMap.get(key);
+    if(!mem){
+      mem={id:id,name:name||"",age:null,gender:"Unknown",region:"Unknown",plan:"Unknown",
+        join:0,cancelled:-1,diabetes:false,hypertension:false,asthma:false,heart:false,_joinSet:false};
+      memberMap.set(key,mem);
+    }
+    var age=parseAge(getVal(sh,row,"age"),getVal(sh,row,"dob"));
+    if(mem.age==null&&age!=null)mem.age=age;
+    var g=normGender(getVal(sh,row,"gender"));if(mem.gender==="Unknown"&&g!=="Unknown")mem.gender=g;
+    var reg=cleanText(getVal(sh,row,"region"))||cleanText(getVal(sh,row,"city"));
+    if(mem.region==="Unknown"&&reg)mem.region=titleCase(reg);
+    var planRaw=getVal(sh,row,"plan");
+    if(mem.plan==="Unknown"&&cleanText(planRaw))mem.plan=normPlan(planRaw);
+    [["chronic_diabetes","diabetes"],["chronic_hypertension","hypertension"],
+     ["chronic_asthma","asthma"],["chronic_heart","heart"]].forEach(function(pair){
+      if(parseBool(getVal(sh,row,pair[0]))===true)mem[pair[1]]=true;
+    });
+    var chronicTxt=cleanText(getVal(sh,row,"chronic_condition")).toLowerCase();
+    if(chronicTxt){
+      if(/diabet|سكري|سكر/.test(chronicTxt))mem.diabetes=true;
+      if(/hypertens|ضغط/.test(chronicTxt))mem.hypertension=true;
+      if(/asthma|ربو/.test(chronicTxt))mem.asthma=true;
+      if(/heart|cardiac|قلب/.test(chronicTxt))mem.heart=true;
+      if(parseBool(chronicTxt)===true&&!mem.diabetes&&!mem.hypertension&&!mem.asthma&&!mem.heart)mem.diabetes=true;
+    }
+    var joinD=rowDate(sh,row,["join_date","policy_start"]);
+    if(joinD){var jIdx=monthIdx(joinD);if(!mem._joinSet||jIdx<mem.join)mem.join=jIdx;mem._joinSet=true}
+    return mem;
+  }
+  function ensureProvider(sh,row){
+    var name=cleanText(getVal(sh,row,"provider_name"));
+    var id=cleanText(getVal(sh,row,"provider_id"));
+    if(!name&&!id)name="Unknown provider";
+    var key=(id||name).toLowerCase();
+    var prov=providerMap.get(key);
+    if(!prov){prov={id:id||("PRV-U-"+(providerMap.size+1)),name:name||id,region:"Unknown",specialty:""};
+      providerMap.set(key,prov)}
+    if(name&&prov.name!==name&&prov.name.indexOf("PRV-U-")!==0){/* keep first name */}
+    if(sh.type==="providers"){
+      var reg=cleanText(getVal(sh,row,"region"))||cleanText(getVal(sh,row,"city"));
+      if(reg)prov.region=titleCase(reg);
+      var spec=cleanText(getVal(sh,row,"specialty"));if(spec)prov.specialty=spec;
+    }
+    return prov;
+  }
+  function addPremium(month,region,plan,ageGrp,gender,collected,billed,mm){
+    var key=[month,region,plan,ageGrp,gender].join("|");
+    var rec=premiumAgg.get(key);
+    if(!rec){rec={month:month,region:region,plan:plan,age:ageGrp,gender:gender,memberMonths:0,billed:0,collected:0};
+      premiumAgg.set(key,rec)}
+    rec.collected+=collected||0;rec.billed+=billed||0;rec.memberMonths+=mm||0;
+  }
+  function premiumAmounts(sh,row){
+    var monthly=parseNum(getVal(sh,row,"monthly_premium"));
+    var annual=parseNum(getVal(sh,row,"annual_premium"));
+    var prem=parseNum(getVal(sh,row,"premium_amount"));
+    var billed=parseNum(getVal(sh,row,"billed_amount"));
+    var collected=parseNum(getVal(sh,row,"collected_amount"));
+    var base=isFinite(monthly)?monthly:isFinite(annual)?annual/12:isFinite(prem)?prem:NaN;
+    var coll=isFinite(collected)?collected:base;
+    var bill=isFinite(billed)?billed:coll;
+    return{collected:coll,billed:bill,hasPremium:isFinite(coll),
+      hasBilled:isFinite(billed)&&isFinite(collected)};
+  }
+  function processPremiumRow(sh,row,dedup){
+    var amt=premiumAmounts(sh,row);
+    if(!amt.hasPremium)return;
+    var mem=null;
+    if(getVal(sh,row,"member_id")!=null||getVal(sh,row,"member_name")!=null){
+      mem=ensureMember(sh,row,false);
+      if(sh.type==="premiums"||sh.type==="policies")avail.memberUniverse=true;
+    }
+    var d=rowDate(sh,row,["date","settlement_date","policy_start","join_date"]);
+    var mo=monthIdx(d);
+    if(dedup){
+      var dk=(mem?mem.id:"")+"|"+mo+"|"+amt.collected+"|"+cleanText(getVal(sh,row,"plan"));
+      if(premiumDedup.has(dk))return;
+      premiumDedup.add(dk);
+    }
+    var region=mem&&mem.region!=="Unknown"?mem.region:(titleCase(cleanText(getVal(sh,row,"region"))||cleanText(getVal(sh,row,"city")))||"Unknown");
+    var plan=mem&&mem.plan!=="Unknown"?mem.plan:(cleanText(getVal(sh,row,"plan"))?normPlan(getVal(sh,row,"plan")):"Unknown");
+    var age=mem?mem.age:parseAge(getVal(sh,row,"age"),getVal(sh,row,"dob"));
+    var gender=mem?mem.gender:normGender(getVal(sh,row,"gender"));
+    var mm=parseNum(getVal(sh,row,"member_months"));
+    if(!isFinite(mm))mm=parseNum(getVal(sh,row,"members_count"));
+    if(!isFinite(mm)){
+      if(mem){
+        var mk=mem.id+"|"+mo;
+        mm=memberMonthSeen.has(mk)?0:1;memberMonthSeen.add(mk);
+      }else mm=0;
+    }
+    addPremium(mo,region,plan,ageGroup(age),gender,amt.collected,amt.billed,mm);
+    avail.premium=true;
+    if(amt.hasBilled)avail.billed=true;
+  }
+  function processPolicyRow(sh,row){
+    var pid=cleanText(getVal(sh,row,"policy_id"));
+    if(pid){if(seenPolicyIds.has(pid))return;seenPolicyIds.add(pid)}
+    var mem=ensureMember(sh,row,false);
+    avail.memberUniverse=true;
+    var start=rowDate(sh,row,["policy_start","join_date","date"]);
+    var end=rowDate(sh,row,["policy_end"]);
+    var state=normPolicyState(getVal(sh,row,"status"))||normPolicyState(getVal(sh,row,"renewal_status"));
+    if(start){var sIdx=monthIdx(start);if(!mem._joinSet||sIdx<mem.join)mem.join=sIdx;mem._joinSet=true}
+    if(state==="cancelled")if(end)mem.cancelled=monthIdx(end);else mem.cancelledUnknown=true;
+    else if(end&&monthIdx(end)<months.length-1&&state!=="renewed"&&state!=="active")mem.cancelled=monthIdx(end);
+    if(end||state)avail.retention=true;
+    var amt=premiumAmounts(sh,row);
+    if(!amt.hasPremium)return;
+    var startMo=start?monthIdx(start):0;
+    var endMo=end?monthIdx(end):startMo;
+    if(endMo<startMo)endMo=startMo;
+    var span=Math.min(endMo-startMo+1,60);
+    /* premium_amount on a multi-month policy is treated as the total for the period */
+    var isMonthly=isFinite(parseNum(getVal(sh,row,"monthly_premium")))||isFinite(parseNum(getVal(sh,row,"annual_premium")));
+    var perMonthColl=isMonthly?amt.collected:amt.collected/span;
+    var perMonthBill=isMonthly?amt.billed:amt.billed/span;
+    for(var i=0;i<span;i++){
+      var mo=startMo+i;
+      var mk=mem.id+"|"+mo;
+      var mm=memberMonthSeen.has(mk)?0:1;memberMonthSeen.add(mk);
+      addPremium(mo,mem.region,mem.plan,ageGroup(mem.age),mem.gender,perMonthColl,perMonthBill,mm);
+    }
+    avail.premium=true;
+    if(amt.hasBilled)avail.billed=true;
+  }
+  function processClaimRow(sh,row){
+    var cid=cleanText(getVal(sh,row,"claim_id"));
+    if(cid){
+      if(seenClaimIds.has(cid)){dq.dupClaims++;return}
+      seenClaimIds.add(cid);
+    }else cid="CLM-U-"+(++genClaim);
+    var hasMemberId=getVal(sh,row,"member_id")!=null||getVal(sh,row,"member_name")!=null;
+    var mem=ensureMember(sh,row,!hasMemberId);
+    var prov=ensureProvider(sh,row);
+    var d=rowDate(sh,row,["date"]);
+    if(!d)dq.missingDates++;
+    var statusRaw=getVal(sh,row,"status");
+    var status=statusRaw!=null?normStatus(statusRaw):"Other";
+    var claimed=parseNum(getVal(sh,row,"claimed_amount"));
+    var approved=parseNum(getVal(sh,row,"approved_amount"));
+    var paid=parseNum(getVal(sh,row,"paid_amount"));
+    if(getVal(sh,row,"claimed_amount")!=null&&!isFinite(claimed))dq.invalidAmounts++;
+    if(getVal(sh,row,"paid_amount")!=null&&!isFinite(paid))dq.invalidAmounts++;
+    if(!isFinite(claimed)&&!isFinite(approved)&&!isFinite(paid))dq.missingAmounts++;
+    var paidFinal=isFinite(paid)?paid:(status==="Paid"?(isFinite(approved)?approved:isFinite(claimed)?claimed:0):0);
+    var approvedFinal=isFinite(approved)?approved:(status==="Paid"?paidFinal:status==="Approved"?(isFinite(claimed)?claimed:0):0);
+    var claimedFinal=isFinite(claimed)?claimed:(isFinite(approved)?approved:isFinite(paid)?paid:0);
+    var settle=parseNum(getVal(sh,row,"settlement_days"));
+    if(!isFinite(settle)){
+      var sd=parseDateVal(getVal(sh,row,"settlement_date"));
+      if(sd&&d)settle=Math.round((sd.time-d.time)/86400000);
+    }
+    if(isFinite(settle)&&(settle<0||settle>3650))settle=NaN;
+    var los=parseNum(getVal(sh,row,"length_of_stay"));
+    if(!isFinite(los)){
+      var adm=parseDateVal(getVal(sh,row,"admission_date"));
+      var dis=parseDateVal(getVal(sh,row,"discharge_date"));
+      if(adm&&dis)los=Math.max(0,Math.round((dis.time-adm.time)/86400000));
+    }
+    var diag=cleanText(getVal(sh,row,"diagnosis"));
+    var icd=cleanText(getVal(sh,row,"icd10"));
+    if(!diag&&icd)diag=icd;
+    var proc=cleanText(getVal(sh,row,"procedure"));
+    var cpt=cleanText(getVal(sh,row,"cpt"));
+    if(!proc&&cpt)proc=cpt;
+    claimsArr.push({
+      id:cid,month:monthIdx(d),member:mem,provider:prov,
+      type:normClaimType(getVal(sh,row,"claim_type")),status:status,
+      claimed:claimedFinal,approved:approvedFinal,paid:paidFinal,
+      settle:isFinite(settle)?settle:null,
+      diag:diag||"Unknown",icd:icd,proc:[proc||"Unknown",cpt],
+      denial:cleanText(getVal(sh,row,"denial_reason"))||null,
+      los:isFinite(los)?los:null,
+      flagged:parseBool(getVal(sh,row,"fraud_flag"))===true
+    });
+    /* combined rows may also carry premium / policy info */
+    if(fieldPresent.premium_amount||fieldPresent.monthly_premium||fieldPresent.annual_premium||
+       fieldPresent.collected_amount||fieldPresent.billed_amount){
+      processPremiumRow(sh,row,true);
+    }
+    var pState=normPolicyState(getVal(sh,row,"renewal_status"));
+    var pEnd=parseDateVal(getVal(sh,row,"policy_end"));
+    if(pEnd||pState)avail.retention=true;
+    if(pState==="cancelled"&&mem.cancelled<0){if(pEnd)mem.cancelled=monthIdx(pEnd);else mem.cancelledUnknown=true}
+  }
+
+  /* ---- pass 2: process sheets (chunked, with progress) ---- */
+  var processed=0;
+  for(var si=0;si<sheets.length;si++){
+    var sh=sheets[si];
+    if(sh.type==="members"||sh.type==="policies")avail.memberUniverse=true;
+    for(var ri2=0;ri2<sh.rows.length;ri2++){
+      var row=sh.rows[ri2];
+      if(sh.type==="providers")ensureProvider(sh,row);
+      else if(sh.type==="members"){
+        var mem2=ensureMember(sh,row,false);
+        var st=normPolicyState(getVal(sh,row,"status"));
+        var endD=parseDateVal(getVal(sh,row,"policy_end"));
+        if(st==="cancelled")if(endD)mem2.cancelled=monthIdx(endD);else mem2.cancelledUnknown=true;
+        if(st||endD)avail.retention=true;
+        if(fieldPresent.premium_amount||fieldPresent.monthly_premium)processPremiumRow(sh,row,true);
+      }
+      else if(sh.type==="premiums")processPremiumRow(sh,row,false);
+      else if(sh.type==="policies")processPolicyRow(sh,row);
+      else processClaimRow(sh,row); /* claims + combined */
+      processed++;
+      if(processed%4000===0){
+        setProgress(processed/totalRows*100,"Importing… "+fmtN(processed)+" of "+fmtN(totalRows)+" rows");
+        await yieldUI();
+      }
+    }
+  }
+  setProgress(100,"Importing… done");
+
+  /* provider region = most common claim region when unknown */
+  var provRegionCount={};
+  claimsArr.forEach(function(c){
+    if(c.provider.region==="Unknown"&&c.member.region!=="Unknown"){
+      var k=c.provider.name+"|"+c.member.region;
+      provRegionCount[k]=(provRegionCount[k]||0)+1;
+    }
+  });
+  providerMap.forEach(function(prov){
+    if(prov.region!=="Unknown")return;
+    var best=null,bestN=0;
+    Object.keys(provRegionCount).forEach(function(k){
+      var parts=k.split("|");
+      if(parts[0]===prov.name&&provRegionCount[k]>bestN){bestN=provRegionCount[k];best=parts[1]}
+    });
+    if(best)prov.region=best;
+  });
+
+  var membersArr=Array.from(memberMap.values());
+  var providersArr=Array.from(providerMap.values());
+  var premiumsArr=Array.from(premiumAgg.values());
+
+  /* ---- availability from what was actually present ---- */
+  avail.claims=claimsArr.length>0;
+  avail.providers=!!(fieldPresent.provider_name||fieldPresent.provider_id)&&providersArr.some(function(p){return p.name!=="Unknown provider"});
+  avail.memberId=!!(fieldPresent.member_id||fieldPresent.member_name);
+  avail.status=!!fieldPresent.status&&claimsArr.some(function(c){return c.status!=="Other"});
+  avail.claimType=!!fieldPresent.claim_type;
+  avail.claimed=!!fieldPresent.claimed_amount;
+  avail.approvedAmt=!!fieldPresent.approved_amount;
+  avail.paid=!!fieldPresent.paid_amount||(avail.status&&avail.claimed)||(avail.status&&avail.approvedAmt);
+  avail.settlement=!!(fieldPresent.settlement_days||(fieldPresent.settlement_date&&fieldPresent.date))&&
+    claimsArr.some(function(c){return c.settle!=null});
+  avail.denialReason=!!fieldPresent.denial_reason;
+  avail.diagnosis=!!(fieldPresent.diagnosis||fieldPresent.icd10);
+  avail.procedure=!!(fieldPresent.procedure||fieldPresent.cpt);
+  avail.chronic=!!(fieldPresent.chronic_diabetes||fieldPresent.chronic_hypertension||fieldPresent.chronic_asthma||
+    fieldPresent.chronic_heart||fieldPresent.chronic_condition);
+  avail.los=!!(fieldPresent.length_of_stay||(fieldPresent.admission_date&&fieldPresent.discharge_date))&&
+    claimsArr.some(function(c){return c.los!=null});
+  avail.flagged=!!fieldPresent.fraud_flag;
+  avail.plan=!!fieldPresent.plan;
+  avail.region=!!(fieldPresent.region||fieldPresent.city);
+  avail.age=!!(fieldPresent.age||fieldPresent.dob);
+  avail.gender=!!fieldPresent.gender;
+  avail.memberMonths=premiumsArr.some(function(p){return p.memberMonths>0});
+  if(!avail.premium)avail.billed=false;
+
+  var regionList=uniqSorted(membersArr.map(function(m){return m.region})
+    .concat(premiumsArr.map(function(p){return p.region}))
+    .concat(claimsArr.map(function(c){return c.member.region})));
+  var planList=uniqSorted(membersArr.map(function(m){return m.plan})
+    .concat(premiumsArr.map(function(p){return p.plan})));
+  var typeList=uniqSorted(claimsArr.map(function(c){return c.type}));
+  var diagList=uniqSorted(claimsArr.map(function(c){return c.diag}));
+  if(!regionList.length)regionList=["Unknown"];
+  if(!planList.length)planList=["Unknown"];
+  if(!typeList.length)typeList=["Unknown"];
+
+  var dateRange=minKey==null?"no dates in file (single period)":
+    months[0].label+(months.length>1?" – "+months[months.length-1].label:"");
+  if(dq.dupClaims)notes.push(fmtN(dq.dupClaims)+" duplicate claim ID(s) were de-duplicated.");
+  if(dq.missingDates&&avail.dates)notes.push(fmtN(dq.missingDates)+" claim(s) had no readable date and were placed in "+months[0].label+".");
+  if(dq.invalidAmounts)notes.push(fmtN(dq.invalidAmounts)+" invalid amount value(s) were treated as 0.");
+  if(dq.missingAmounts)notes.push(fmtN(dq.missingAmounts)+" claim row(s) had no amount at all.");
+  if(!avail.dates)notes.push("No date column was found, so trends/deltas show a single period. Add a date column for monthly trends.");
+
+  var dqRows=[
+    ["Rows imported",fmtN(totalRows)+" row(s) from "+sheets.length+" sheet(s)"],
+    ["Duplicate claim IDs removed",fmtN(dq.dupClaims)],
+    ["Claims with no readable date",fmtN(dq.missingDates)],
+    ["Invalid amount values (treated as 0)",fmtN(dq.invalidAmounts)],
+    ["Claim rows with no amount",fmtN(dq.missingAmounts)],
+    ["Date range",dateRange],
+    ["Processing","Parsed in your browser — nothing was sent to a server; data lasts for this session"]
+  ];
+  var naList=[];
+  if(!avail.premium)naList.push("premium / MLR / profit");
+  if(!avail.paid)naList.push("claims paid");
+  if(!avail.status)naList.push("approval & denial rates");
+  if(!avail.settlement)naList.push("settlement time / SLA");
+  if(!avail.memberUniverse)naList.push("active members / utilization / retention");
+  if(!avail.memberMonths)naList.push("PMPM");
+  if(!avail.chronic)naList.push("chronic prevalence");
+  if(!avail.denialReason)naList.push("denial reasons");
+
+  return{
+    claims:claimsArr,members:membersArr,premiums:premiumsArr,providers:providersArr,
+    providersReal:avail.providers,months:months,
+    regions:regionList.map(function(r){return[r,1]}),
+    plans:planList.map(function(p){return[p,1,0]}),
+    types:typeList.map(function(t){return[t,1,0,0]}),
+    diags:diagList.map(function(d){return[d,"",1]}),
+    avail:avail,dqRows:dqRows,notes:notes,naList:naList,
+    totalRows:totalRows,dateRange:dateRange
+  };
+}
+
+/* ---------- downloadable templates ---------- */
+var TEMPLATES={
+  claims:{file:"claims-template.csv",rows:[
+    ["claim_id","member_id","age","gender","region","plan","provider_name","claim_type","status","service_date","settlement_date","diagnosis","icd10","procedure","cpt","claimed_amount","approved_amount","paid_amount","denial_reason","length_of_stay","fraud_flag"],
+    ["CLM-1001","MBR-2001",42,"Male","Riyadh","Premium","Saudi German Hospital","Inpatient","Paid","2026-01-15","2026-01-21","Diabetes","E11","Surgery","27447",18500,16200,16200,"",4,"no"],
+    ["CLM-1002","MBR-2002",31,"Female","Makkah","Standard","Al Noor Specialist Hospital","Outpatient","Denied","2026-01-18","2026-01-25","Respiratory infection","J06","Office visit","99213",650,0,0,"Missing documents",0,"no"]]},
+  members:{file:"members-template.csv",rows:[
+    ["member_id","age","gender","region","plan","join_date","status","diabetes","hypertension","asthma","heart_disease"],
+    ["MBR-2001",42,"Male","Riyadh","Premium","2025-01-01","Active","yes","no","no","no"],
+    ["MBR-2002",31,"Female","Makkah","Standard","2025-03-01","Active","no","no","yes","no"]]},
+  policies:{file:"policies-premiums-template.csv",rows:[
+    ["policy_id","member_id","age","gender","region","plan","policy_start","policy_end","status","monthly_premium","billed_amount","collected_amount"],
+    ["POL-3001","MBR-2001",42,"Male","Riyadh","Premium","2026-01-01","2026-12-31","Active",590,590,590],
+    ["POL-3002","MBR-2002",31,"Female","Makkah","Standard","2026-01-01","2026-12-31","Active",345,345,330]]},
+  providers:{file:"providers-template.csv",rows:[
+    ["provider_id","provider_name","region","city","specialty"],
+    ["PRV-101","Saudi German Hospital","Riyadh","Riyadh","General hospital"],
+    ["PRV-102","Al Noor Specialist Hospital","Makkah","Jeddah","Specialist hospital"]]}
+};
+document.querySelectorAll("[data-template]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var tpl=TEMPLATES[btn.dataset.template];if(!tpl)return;
+    var csv=tpl.rows.map(function(r){return r.map(function(c){
+      var s=String(c);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+    }).join(",")}).join("\n");
+    var blob=new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=tpl.file;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  });
+});
+updateSourceUI();
+</script>
+</body>
+</html>

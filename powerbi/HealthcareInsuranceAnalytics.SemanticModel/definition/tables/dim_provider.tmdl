@@ -1,0 +1,37 @@
+table dim_provider
+
+	column provider_id
+		dataType: string
+		sourceColumn: provider_id
+
+	column provider_name
+		dataType: string
+		sourceColumn: provider_name
+
+	column provider_type
+		dataType: string
+		sourceColumn: provider_type
+
+	column region
+		dataType: string
+		sourceColumn: region
+
+	column city
+		dataType: string
+		sourceColumn: city
+
+	column network_status
+		dataType: string
+		sourceColumn: network_status
+
+	partition dim_provider = m
+		mode: import
+		source =
+			let
+							Source = Csv.Document(File.Contents(pDataFolder & "\providers.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.None]),
+							Promoted = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+							Typed = Table.TransformColumnTypes(Promoted,{{"provider_id", type text}, {"provider_name", type text}, {"provider_type", type text}, {"region", type text}, {"city", type text}, {"network_status", type text}})
+						in
+							Typed
+
+	annotation PBI_ResultType = Table

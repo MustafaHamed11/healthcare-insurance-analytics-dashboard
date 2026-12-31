@@ -1,0 +1,3 @@
+member_id,gender,age,age_group,region,city,plan_type,diabetes_flag,hypertension_flag,asthma_flag,heart_disease_flag,enrollment_date,member_status
+MBR00001,Female,82,65+,Al Zulfi,Al Zulfi,Basic,0,1,0,0,2025-01-01,Active
+MBR00002,Male,38,35-49,Jeddah,Jeddah,VIP,0,0,0,0,2025-01-01,Active

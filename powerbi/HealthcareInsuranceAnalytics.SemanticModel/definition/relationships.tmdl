@@ -1,0 +1,31 @@
+relationship f83ee80c-3c10-49bc-bf96-bec288c25790
+	fromColumn: fact_claims.date_key
+	toColumn: dim_date.date_key
+
+relationship 3e83230c-78b0-46c2-853d-aeb401a42def
+	fromColumn: fact_claims.member_id
+	toColumn: dim_member.member_id
+
+relationship e2147dc8-eaa1-4850-9bf3-41d39228949f
+	fromColumn: fact_claims.policy_id
+	toColumn: dim_policy.policy_id
+
+relationship fe4af551-c317-483c-9a23-8d0844f84363
+	fromColumn: fact_claims.provider_id
+	toColumn: dim_provider.provider_id
+
+relationship f8a3e8b0-7e6b-43a4-9ad5-01d33e974eb2
+	fromColumn: fact_claims.diagnosis_code
+	toColumn: dim_diagnosis.diagnosis_code
+
+relationship b77d67c9-2228-4110-8236-ab798e65a626
+	fromColumn: fact_premiums.date_key
+	toColumn: dim_date.date_key
+
+relationship 6a1cbcf5-1299-466c-a5e6-6de9d80039ca
+	fromColumn: fact_premiums.member_id
+	toColumn: dim_member.member_id
+
+relationship 0e85c007-944b-46ad-8d07-bc0857130fd3
+	fromColumn: fact_premiums.policy_id
+	toColumn: dim_policy.policy_id

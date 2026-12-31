@@ -1,0 +1,65 @@
+table dim_member
+
+	column member_id
+		dataType: string
+		sourceColumn: member_id
+
+	column gender
+		dataType: string
+		sourceColumn: gender
+
+	column age
+		dataType: int64
+		sourceColumn: age
+
+	column age_group
+		dataType: string
+		sourceColumn: age_group
+
+	column region
+		dataType: string
+		sourceColumn: region
+
+	column city
+		dataType: string
+		sourceColumn: city
+
+	column plan_type
+		dataType: string
+		sourceColumn: plan_type
+
+	column diabetes_flag
+		dataType: int64
+		sourceColumn: diabetes_flag
+
+	column hypertension_flag
+		dataType: int64
+		sourceColumn: hypertension_flag
+
+	column asthma_flag
+		dataType: int64
+		sourceColumn: asthma_flag
+
+	column heart_disease_flag
+		dataType: int64
+		sourceColumn: heart_disease_flag
+
+	column enrollment_date
+		dataType: dateTime
+		sourceColumn: enrollment_date
+
+	column member_status
+		dataType: string
+		sourceColumn: member_status
+
+	partition dim_member = m
+		mode: import
+		source =
+			let
+							Source = Csv.Document(File.Contents(pDataFolder & "\members.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.None]),
+							Promoted = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+							Typed = Table.TransformColumnTypes(Promoted,{{"member_id", type text}, {"gender", type text}, {"age", Int64.Type}, {"age_group", type text}, {"region", type text}, {"city", type text}, {"plan_type", type text}, {"diabetes_flag", Int64.Type}, {"hypertension_flag", Int64.Type}, {"asthma_flag", Int64.Type}, {"heart_disease_flag", Int64.Type}, {"enrollment_date", type date}, {"member_status", type text}})
+						in
+							Typed
+
+	annotation PBI_ResultType = Table

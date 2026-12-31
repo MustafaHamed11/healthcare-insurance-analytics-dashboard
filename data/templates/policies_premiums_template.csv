@@ -1,0 +1,3 @@
+policy_id,member_id,plan_type,policy_start_date,policy_end_date,policy_status,renewed_flag,premium_month,premium_amount,collected_amount,payment_status
+POL00001,MBR00001,Basic,2025-01-01,2025-12-31,Active,1,2025-01-01,180.82,173.82,Paid
+POL00001,MBR00001,Basic,2025-01-01,2025-12-31,Active,1,2025-02-01,172.69,169.94,Paid

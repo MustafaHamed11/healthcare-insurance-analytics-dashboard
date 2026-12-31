@@ -1,0 +1,13 @@
+# Local / generated
+out/
+*.db
+*.sqlite
+__pycache__/
+.pbi/
+*.pbix
+.DS_Store
+# Secrets — never commit
+.env
+*.key
+*.pem
+credentials*

@@ -1,0 +1,89 @@
+-- Healthcare Insurance Analytics — DAX measures
+-- Paste each measure into the model (Modeling > New measure), or use the PBIP semantic model where they are already defined.
+
+Total Premium =
+    SUM(fact_premiums[premium_amount])
+
+Total Collected Premium =
+    SUM(fact_premiums[collected_amount])
+
+Premium Collection Rate % =
+    DIVIDE([Total Collected Premium],[Total Premium])
+
+Total Claims Paid =
+    SUM(fact_claims[paid_amount])
+
+Total Claimed Amount =
+    SUM(fact_claims[claimed_amount])
+
+Medical Loss Ratio % =
+    DIVIDE([Total Claims Paid],[Total Premium])
+
+Gross Profit =
+    [Total Premium] - [Total Claims Paid]
+
+Total Claims =
+    COUNTROWS(fact_claims)
+
+Approved Claims =
+    CALCULATE([Total Claims],fact_claims[status]="Approved")
+
+Denied Claims =
+    CALCULATE([Total Claims],fact_claims[status]="Denied")
+
+Pending Claims =
+    CALCULATE([Total Claims],fact_claims[status]="Pending")
+
+Approval Rate % =
+    DIVIDE([Approved Claims],[Total Claims])
+
+Denial Rate % =
+    DIVIDE([Denied Claims],[Total Claims])
+
+Average Claim Amount =
+    AVERAGE(fact_claims[claimed_amount])
+
+Average Paid per Claim =
+    DIVIDE([Total Claims Paid],[Total Claims])
+
+Avg Settlement Days =
+    AVERAGE(fact_claims[settlement_days])
+
+Settled Within SLA % =
+    DIVIDE(CALCULATE([Total Claims],fact_claims[settlement_days]<=7),CALCULATE([Total Claims],NOT(ISBLANK(fact_claims[settlement_days]))))
+
+Total Members =
+    DISTINCTCOUNT(dim_member[member_id])
+
+Member Months =
+    SUMX(VALUES(fact_premiums[premium_month]),DISTINCTCOUNT(fact_premiums[member_id]))
+
+PMPM =
+    DIVIDE([Total Claims Paid],[Member Months])
+
+Average Premium per Member =
+    DIVIDE([Total Premium],[Total Members])
+
+Utilization Rate % =
+    DIVIDE(DISTINCTCOUNT(fact_claims[member_id]),[Total Members])
+
+Claims per 1000 Members =
+    DIVIDE([Total Claims]*1000,[Total Members])
+
+Retention Rate % =
+    AVERAGE(dim_policy[renewed_flag])
+
+Churn Rate % =
+    1-[Retention Rate %]
+
+Flagged Claims =
+    SUM(fact_claims[fraud_flag])
+
+Avg Length of Stay =
+    AVERAGE(fact_claims[length_of_stay_days])
+
+Provider Paid Rank =
+    RANKX(ALL(dim_provider[provider_name]),[Total Claims Paid],,DESC,Dense)
+
+Provider Denial Rate % =
+    [Denial Rate %]
